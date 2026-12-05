@@ -22,6 +22,7 @@ import {
   type TabData,
   type TabsState,
 } from '../domain/gradeTabs';
+import { getPlanningInfo, hasAnyProgress, readFlowchartProgress, type PlanningInfo } from '../domain/planningStatus';
 
 import subjectsData from '../data/subjects.json';
 import electivesData from '../data/electives.json';
@@ -35,6 +36,16 @@ import type { ElectiveOption } from '../types/electiveOption.types';
 const subjects = subjectsData as Subject[];
 const electives = electivesData as ElectiveOption[];
 const ppgiSubjects = ppgiSubjectsData as PpgiSubject[];
+
+/** Pré-requisitos das disciplinas do catálogo do BCC; PPGI e eletivas livres ficam de fora (sem situação). */
+const preRequisitesById = new Map<string, string[]>([
+  ...electives.map((option): [string, string[]] => [option.id, option.preRequisites ?? []]),
+  ...subjects.map((subject): [string, string[]] => [subject.id, subject.preRequisites]),
+]);
+const shortNameById = new Map<string, string>([
+  ...electives.map((option): [string, string] => [option.id, option.shortName]),
+  ...subjects.map((subject): [string, string] => [subject.id, subject.shortName]),
+]);
 
 migrateLegacyGradeStorage(LEGACY_SEMESTER_ID);
 
@@ -136,6 +147,18 @@ function GradePlanner({ semester, theme }: GradePlannerProps) {
   );
   const isDark = theme === 'dark';
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [onlyCanTake, setOnlyCanTake] = usePersistedState<boolean>('grade:onlyCanTake', false);
+  const [progress] = useState(readFlowchartProgress);
+  const showPlanning = hasAnyProgress(progress);
+
+  const planningBySubject = useMemo(() => {
+    const map = new Map<string, PlanningInfo>();
+    if (!showPlanning) return map;
+    for (const [subjectId, preRequisites] of preRequisitesById) {
+      map.set(subjectId, getPlanningInfo(subjectId, preRequisites, progress));
+    }
+    return map;
+  }, [progress, showPlanning]);
 
   const options = useMemo(() => {
     return [...catalogOptions, ...buildCustomOptions(customElectives)];
@@ -165,6 +188,14 @@ function GradePlanner({ semester, theme }: GradePlannerProps) {
       setFeedback(`${option.shortName} conflita com outra disciplina já encaixada.`);
       return;
     } else {
+      const planning = planningBySubject.get(option.subjectId);
+      if (planning?.status === 'bloqueada') {
+        const missingNames = planning.missing.map((id) => shortNameById.get(id) ?? id).join(', ');
+        setFeedback(`${option.shortName} encaixada, mas falta pré-requisito: ${missingNames}.`);
+      } else if (planning?.status === 'concluida') {
+        setFeedback(`${option.shortName} encaixada, mas está marcada como concluída no fluxograma.`);
+      }
+
       updateActiveTab((tab) => {
         const nextColorAssignments = { ...tab.colorAssignments };
 
@@ -295,6 +326,11 @@ function GradePlanner({ semester, theme }: GradePlannerProps) {
             onRemove={handleRemove}
             onCreateCustom={handleCreateCustom}
             onDeleteCustom={handleDeleteCustom}
+            showPlanning={showPlanning}
+            planningBySubject={planningBySubject}
+            shortNameById={shortNameById}
+            onlyCanTake={onlyCanTake}
+            onOnlyCanTakeChange={setOnlyCanTake}
           />
         </div>
 

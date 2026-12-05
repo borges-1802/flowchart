@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import type { DisciplineOption } from '../../domain/buildDisciplineOptions';
+import { canTakeNext, type PlanningInfo } from '../../domain/planningStatus';
 import { isCustomOptionId, type CustomElective } from '../../domain/customElectives';
 import { DisciplineListItem } from './DisciplineListItem';
 import { CustomElectiveForm } from './CustomElectiveForm';
@@ -22,6 +24,12 @@ interface DisciplineListProps {
   onRemove: (optionId: string) => void;
   onCreateCustom: (elective: CustomElective) => void;
   onDeleteCustom: (optionId: string) => void;
+  /** Há progresso marcado no fluxograma pra mostrar a situação de cada disciplina. */
+  showPlanning: boolean;
+  planningBySubject: Map<string, PlanningInfo>;
+  shortNameById: Map<string, string>;
+  onlyCanTake: boolean;
+  onOnlyCanTakeChange: (value: boolean) => void;
 }
 
 export function DisciplineList({
@@ -40,6 +48,11 @@ export function DisciplineList({
   onRemove,
   onCreateCustom,
   onDeleteCustom,
+  showPlanning,
+  planningBySubject,
+  shortNameById,
+  onlyCanTake,
+  onOnlyCanTakeChange,
 }: DisciplineListProps) {
   const isDark = theme === 'dark';
   const [query, setQuery] = useState('');
@@ -58,7 +71,7 @@ export function DisciplineList({
               : options.filter((option) => option.period === selectedPeriod);
 
   const trimmedQuery = query.trim().toLowerCase();
-  const filteredOptions =
+  const queryFiltered =
     trimmedQuery.length > 0
       ? periodFiltered.filter(
           (option) =>
@@ -67,6 +80,15 @@ export function DisciplineList({
             option.subjectId.toLowerCase().includes(trimmedQuery),
         )
       : periodFiltered;
+
+  // Disciplinas sem situação conhecida (PPGI, eletivas livres) e as já encaixadas continuam visíveis.
+  const filteredOptions =
+    showPlanning && onlyCanTake
+      ? queryFiltered.filter((option) => {
+          const planning = planningBySubject.get(option.subjectId);
+          return !planning || canTakeNext(planning.status) || placedIds.has(option.id);
+        })
+      : queryFiltered;
 
   const hasCustom = options.some((option) => option.period === -2);
 
@@ -116,6 +138,26 @@ export function DisciplineList({
         {hasCustom && <option value="livre">Livre (criadas)</option>}
       </select>
 
+      {showPlanning ? (
+        <label className={`mb-3 flex cursor-pointer items-center gap-2 text-sm ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>
+          <input
+            type="checkbox"
+            checked={onlyCanTake}
+            onChange={(event) => onOnlyCanTakeChange(event.target.checked)}
+            className="h-4 w-4 accent-red-400"
+          />
+          Só o que posso cursar
+        </label>
+      ) : (
+        <p className={`mb-3 text-xs ${isDark ? 'text-neutral-500' : 'text-neutral-500'}`}>
+          Marque no{' '}
+          <Link to="/" className="underline underline-offset-2">
+            fluxograma
+          </Link>{' '}
+          o que já cursou pra ver aqui o que está liberado.
+        </p>
+      )}
+
       <div className="flex flex-1 flex-col gap-1 overflow-y-auto">
         {filteredOptions.map((option) => (
           <DisciplineListItem
@@ -129,6 +171,8 @@ export function DisciplineList({
             onClick={() => onItemClick(option)}
             onRemove={() => onRemove(option.id)}
             onDelete={() => onDeleteCustom(option.id)}
+            planning={showPlanning ? planningBySubject.get(option.subjectId) : undefined}
+            shortNameById={shortNameById}
           />
         ))}
         {filteredOptions.length === 0 && (

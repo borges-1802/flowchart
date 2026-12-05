@@ -1,6 +1,7 @@
 import { X, Trash2 } from 'lucide-react';
 import type { DisciplineOption } from '../../domain/buildDisciplineOptions';
 import { getColorByIndex, NEUTRAL_DOT } from '../../domain/subjectColor';
+import type { PlanningInfo, PlanningStatus } from '../../domain/planningStatus';
 
 interface DisciplineListItemProps {
   theme: 'dark' | 'light';
@@ -12,6 +13,33 @@ interface DisciplineListItemProps {
   onClick: () => void;
   onRemove: () => void;
   onDelete: () => void;
+  planning?: PlanningInfo;
+  shortNameById: Map<string, string>;
+}
+
+// Mesmas cores do fluxograma (Legend/SubjectBox).
+const planningDotClass: Record<PlanningStatus, string> = {
+  concluida: 'bg-green-600',
+  cursando: 'bg-yellow-400',
+  liberada: 'bg-red-400',
+  'liberada-se-passar': 'bg-orange-300',
+  bloqueada: 'bg-neutral-500',
+};
+
+function planningLabel(planning: PlanningInfo, shortNameById: Map<string, string>): string {
+  const missingNames = planning.missing.map((id) => shortNameById.get(id) ?? id).join(', ');
+  switch (planning.status) {
+    case 'concluida':
+      return 'Já concluída';
+    case 'cursando':
+      return 'Cursando agora';
+    case 'liberada':
+      return 'Liberada';
+    case 'liberada-se-passar':
+      return `Liberada se passar em ${missingNames}`;
+    case 'bloqueada':
+      return `Falta ${missingNames}`;
+  }
 }
 
 function formatSlots(slots: { day: string; time: string }[]): string {
@@ -35,6 +63,8 @@ export function DisciplineListItem({
   onClick,
   onRemove,
   onDelete,
+  planning,
+  shortNameById,
 }: DisciplineListItemProps) {
   const isDark = theme === 'dark';
   const schedule = formatSlots(option.slots);
@@ -70,6 +100,8 @@ export function DisciplineListItem({
 
   const armedClass = isDark ? 'bg-white/10 ring-1 ring-white/30' : 'bg-black/5 ring-1 ring-black/20';
   const hoverClass = isDark ? 'hover:bg-white/5' : 'hover:bg-black/5';
+  const isDimmed = planning?.status === 'concluida' || planning?.status === 'bloqueada';
+  const label = planning ? planningLabel(planning, shortNameById) : null;
 
   return (
     <div
@@ -81,15 +113,35 @@ export function DisciplineListItem({
       }}
       className={`flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2.5 text-left transition-colors ${
         isArmed ? armedClass : hoverClass
-      }`}
+      } ${isDimmed && !isArmed ? 'opacity-55' : ''}`}
     >
-      <span className={`h-2 w-2 shrink-0 rounded-full ${NEUTRAL_DOT}`} />
+      <span
+        className={`h-2 w-2 shrink-0 rounded-full ${planning ? planningDotClass[planning.status] : NEUTRAL_DOT}`}
+        title={label ?? undefined}
+      />
       <span className="min-w-0 flex-1">
         <span className={`block truncate text-sm font-medium ${isDark ? 'text-neutral-100' : 'text-neutral-900'}`}>
           {isCustom ? option.shortName : `${option.subjectId} · ${option.shortName}`}
         </span>
         <span className="block truncate text-xs text-neutral-500">{option.teacher}</span>
         <span className="block truncate text-[11px] text-neutral-500">{schedule}</span>
+        {label && (
+          <span
+            className={`block truncate text-[11px] font-medium ${
+              planning?.status === 'liberada'
+                ? 'text-red-400'
+                : planning?.status === 'liberada-se-passar'
+                  ? 'text-orange-300'
+                  : planning?.status === 'cursando'
+                    ? 'text-yellow-500'
+                    : planning?.status === 'concluida'
+                      ? 'text-green-500'
+                      : 'text-neutral-500'
+            }`}
+          >
+            {label}
+          </span>
+        )}
       </span>
       <span
         className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold ${
