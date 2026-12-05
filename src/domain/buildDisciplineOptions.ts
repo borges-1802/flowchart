@@ -1,6 +1,7 @@
 import type { Subject } from '../types/subject.types';
 import type { SubjectSchedule } from '../types/turma.types';
 import type { ElectiveOption } from '../types/electiveOption.types';
+import type { OfferSubject } from '../types/semester.types';
 
 export interface DisciplineOption {
   id: string;
@@ -17,19 +18,37 @@ export interface DisciplineOption {
   area?: string;
 }
 
+interface CatalogEntry {
+  name: string;
+  shortName: string;
+  credits: number;
+}
+
+/**
+ * Disciplinas da oferta que não estão no catálogo fixo (subjects/electives/ppgiSubjects)
+ * entram com os dados da própria planilha. Sem créditos informados, usa a carga horária.
+ */
+export function fallbackEntry(materias: OfferSubject[], subjectId: string, hours: number): CatalogEntry | undefined {
+  const materia = materias.find((item) => item.id === subjectId);
+  if (!materia) return undefined;
+  return { name: materia.name, shortName: materia.shortName, credits: materia.credits ?? hours };
+}
+
 export function buildDisciplineOptions(
   subjects: Subject[],
   electives: ElectiveOption[],
   schedules: SubjectSchedule[],
+  materias: OfferSubject[] = [],
 ): DisciplineOption[] {
   const subjectById = new Map(subjects.map((subject) => [subject.id, subject]));
   const electiveById = new Map(electives.map((elective) => [elective.id, elective]));
   const options: DisciplineOption[] = [];
 
   for (const schedule of schedules) {
-    const subject = subjectById.get(schedule.subjectId);
-    const elective = subject ? null : electiveById.get(schedule.subjectId);
-    const source = subject ?? elective;
+    const source: CatalogEntry | undefined =
+      subjectById.get(schedule.subjectId) ??
+      electiveById.get(schedule.subjectId) ??
+      fallbackEntry(materias, schedule.subjectId, schedule.hours);
     if (!source) continue;
 
     schedule.turmas.forEach((turma, index) => {

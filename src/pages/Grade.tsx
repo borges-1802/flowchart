@@ -13,64 +13,139 @@ import { buildPpgiOptions, type PpgiSubject, type PpgiSchedule } from '../domain
 import { buildCustomOptions, getNextTimeBlock, type CustomElective } from '../domain/customElectives';
 import { hasConflict, isSameSubjectAlreadyPlaced, getOptionAt } from '../domain/scheduleGrid';
 import { pickRandomColorIndex } from '../domain/subjectColor';
-import { getMigratedTabsState, type TabId, type TabData, type TabsState } from '../domain/gradeTabs';
+import {
+  emptyTabsState,
+  getMigratedTabsState,
+  gradeStorageKey,
+  migrateLegacyGradeStorage,
+  type TabId,
+  type TabData,
+  type TabsState,
+} from '../domain/gradeTabs';
 
 import subjectsData from '../data/subjects.json';
 import electivesData from '../data/electives.json';
-import turmasData from '../data/turmas.json';
 import ppgiSubjectsData from '../data/ppgiSubjects.json';
-import ppgiTurmasData from '../data/ppgiTurmas.json';
+import { SEMESTERS, DEFAULT_SEMESTER_ID, LEGACY_SEMESTER_ID, findSemester, type Semester } from '../data/semestres';
 
 import type { PeriodFilter } from '../components/Grade/DisciplineList';
 import type { Subject } from '../types/subject.types';
-import type { SubjectSchedule } from '../types/turma.types';
 import type { ElectiveOption } from '../types/electiveOption.types';
 
 const subjects = subjectsData as Subject[];
 const electives = electivesData as ElectiveOption[];
-const schedules = turmasData as SubjectSchedule[];
-const bccOptions = buildDisciplineOptions(subjects, electives, schedules);
-
 const ppgiSubjects = ppgiSubjectsData as PpgiSubject[];
-const ppgiSchedules = ppgiTurmasData as PpgiSchedule[];
-const ppgiOptions = buildPpgiOptions(ppgiSubjects, ppgiSchedules);
 
-const catalogOptions = [...bccOptions, ...ppgiOptions];
-const periods = [...new Set(catalogOptions.map((option) => option.period).filter((period) => period > 0))].sort(
-  (a, b) => a - b,
-);
-const hasElectives = catalogOptions.some((option) => option.period === 0);
-const hasPpgiMestrado = catalogOptions.some((option) => option.period === -1 && option.program === 'mestrado');
-const hasPpgiDoutorado = catalogOptions.some((option) => option.period === -1 && option.program === 'doutorado');
+migrateLegacyGradeStorage(LEGACY_SEMESTER_ID);
+
+function buildCatalog(semester: Semester) {
+  const { materias, turmas, ppgiTurmas } = semester.offer;
+  const catalogOptions = [
+    ...buildDisciplineOptions(subjects, electives, turmas, materias),
+    ...buildPpgiOptions(ppgiSubjects, ppgiTurmas as PpgiSchedule[], materias),
+  ];
+  return {
+    catalogOptions,
+    periods: [...new Set(catalogOptions.map((option) => option.period).filter((period) => period > 0))].sort(
+      (a, b) => a - b,
+    ),
+    hasElectives: catalogOptions.some((option) => option.period === 0),
+    hasPpgiMestrado: catalogOptions.some((option) => option.period === -1 && option.program === 'mestrado'),
+    hasPpgiDoutorado: catalogOptions.some((option) => option.period === -1 && option.program === 'doutorado'),
+  };
+}
 
 export function Grade() {
   const [theme, setTheme] = usePersistedState<'dark' | 'light'>('flowchart:theme', 'dark');
+  const [semesterId, setSemesterId] = usePersistedState<string>('grade:semester', DEFAULT_SEMESTER_ID);
+  const semester = findSemester(semesterId);
+  const isDark = theme === 'dark';
+
+  function handleToggleTheme() {
+    setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
+  }
+
+  const activeClass = isDark ? 'bg-white text-neutral-900' : 'bg-neutral-900 text-white';
+  const inactiveClass = isDark
+    ? 'bg-neutral-800 text-neutral-400 hover:bg-neutral-700'
+    : 'bg-neutral-200 text-neutral-600 hover:bg-neutral-300';
+
+  return (
+    <>
+      <Header theme={theme} onToggleTheme={handleToggleTheme} />
+      <div className={`min-h-screen p-4 ${isDark ? 'bg-neutral-950 text-white' : 'bg-neutral-50 text-neutral-900'}`}>
+        <h2 className="mb-1 text-xl font-bold">Montar Grade Horária</h2>
+        <p className="mb-4 text-sm text-neutral-500">
+          Monte sua grade horária selecionando as disciplinas que deseja cursar.
+        </p>
+
+        {SEMESTERS.length > 1 && (
+          <div className="mb-4">
+            <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Semestre">
+              <span className="text-sm font-medium text-neutral-500">Semestre</span>
+              {SEMESTERS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={item.id === semester.id}
+                  onClick={() => setSemesterId(item.id)}
+                  className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+                    item.id === semester.id ? activeClass : inactiveClass
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+            {semester.note && <p className="mt-2 text-xs text-amber-500">{semester.note}</p>}
+          </div>
+        )}
+
+        <GradePlanner key={semester.id} semester={semester} theme={theme} />
+      </div>
+    </>
+  );
+}
+
+interface GradePlannerProps {
+  semester: Semester;
+  theme: 'dark' | 'light';
+}
+
+/** Grades A/B/C de um semestre. Remontado ao trocar de semestre, pra carregar o que está salvo nele. */
+function GradePlanner({ semester, theme }: GradePlannerProps) {
+  const { catalogOptions, periods, hasElectives, hasPpgiMestrado, hasPpgiDoutorado } = useMemo(
+    () => buildCatalog(semester),
+    [semester],
+  );
   const [selectedPeriod, setSelectedPeriod] = useState<PeriodFilter>('all');
   const [armedId, setArmedId] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = usePersistedState<TabId>('grade:activeTab', 'A');
-  const [tabsState, setTabsState] = usePersistedState<TabsState>('grade:tabs', getMigratedTabsState());
-  const [tabNames, setTabNames] = usePersistedState<Record<TabId, string>>('grade:tabNames', {
+  const [activeTab, setActiveTab] = usePersistedState<TabId>(gradeStorageKey(semester.id, 'activeTab'), 'A');
+  const [tabsState, setTabsState] = usePersistedState<TabsState>(
+    gradeStorageKey(semester.id, 'tabs'),
+    semester.id === LEGACY_SEMESTER_ID ? getMigratedTabsState() : emptyTabsState(),
+  );
+  const [tabNames, setTabNames] = usePersistedState<Record<TabId, string>>(gradeStorageKey(semester.id, 'tabNames'), {
     A: 'Grade A',
     B: 'Grade B',
     C: 'Grade C',
   });
-  const [customElectives, setCustomElectives] = usePersistedState<CustomElective[]>('grade:customElectives', []);
+  const [customElectives, setCustomElectives] = usePersistedState<CustomElective[]>(
+    gradeStorageKey(semester.id, 'customElectives'),
+    [],
+  );
   const isDark = theme === 'dark';
   const [feedback, setFeedback] = useState<string | null>(null);
 
   const options = useMemo(() => {
     return [...catalogOptions, ...buildCustomOptions(customElectives)];
-  }, [customElectives]);
+  }, [catalogOptions, customElectives]);
 
   useEffect(() => {
     if (!feedback) return;
     const timer = setTimeout(() => setFeedback(null), 3000);
     return () => clearTimeout(timer);
   }, [feedback]);
-
-  function handleToggleTheme() {
-    setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
-  }
 
   function updateActiveTab(updater: (tab: TabData) => TabData) {
     setTabsState((current) => ({ ...current, [activeTab]: updater(current[activeTab]) }));
@@ -202,70 +277,62 @@ export function Grade() {
 
   return (
     <>
-      <Header theme={theme} onToggleTheme={handleToggleTheme} />
-      <div className={`min-h-screen p-4 ${isDark ? 'bg-neutral-950 text-white' : 'bg-neutral-50 text-neutral-900'}`}>
-        <h2 className="mb-1 text-xl font-bold">Montar Grade Horária</h2>
-        <p className="mb-4 text-sm text-neutral-500">
-          Monte sua grade horária selecionando as disciplinas que deseja cursar.
-        </p>
-
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[280px_1fr]">
-          <div className={`order-3 max-h-140 overflow-hidden rounded-xl p-4 lg:order-1 lg:max-h-155 ${cardClass}`}>
-            <DisciplineList
-              theme={theme}
-              options={options}
-              periods={periods}
-              hasElectives={hasElectives}
-              hasPpgiMestrado={hasPpgiMestrado}
-              hasPpgiDoutorado={hasPpgiDoutorado}
-              selectedPeriod={selectedPeriod}
-              onPeriodChange={setSelectedPeriod}
-              armedId={armedId}
-              placedIds={placedIds}
-              colorAssignments={colorAssignments}
-              onItemClick={handleItemClick}
-              onRemove={handleRemove}
-              onCreateCustom={handleCreateCustom}
-              onDeleteCustom={handleDeleteCustom}
-            />
-          </div>
-
-          <div className="order-1 lg:order-2">
-            <GradeTabs
-              theme={theme}
-              activeTab={activeTab}
-              tabNames={tabNames}
-              onChange={handleTabChange}
-              onRename={handleRenameTab}
-              onClearTab={handleClearTab}
-            />
-
-            <div className={`overflow-x-auto rounded-xl p-4 ${cardClass}`}>
-              <ScheduleGrid
-                theme={theme}
-                options={options}
-                placedIds={placedIds}
-                armedOption={armedOption}
-                colorAssignments={colorAssignments}
-                onRemove={handleRemove}
-                onCreateAndPlaceCustom={handleCreateAndPlaceCustom}
-              />
-            </div>
-
-            <GradeSummary theme={theme} credits={credits} hoursPerWeek={hoursPerWeek} placedCount={placedOptions.length} />
-          </div>
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[280px_1fr]">
+        <div className={`order-3 max-h-140 overflow-hidden rounded-xl p-4 lg:order-1 lg:max-h-155 ${cardClass}`}>
+          <DisciplineList
+            theme={theme}
+            options={options}
+            periods={periods}
+            hasElectives={hasElectives}
+            hasPpgiMestrado={hasPpgiMestrado}
+            hasPpgiDoutorado={hasPpgiDoutorado}
+            selectedPeriod={selectedPeriod}
+            onPeriodChange={setSelectedPeriod}
+            armedId={armedId}
+            placedIds={placedIds}
+            colorAssignments={colorAssignments}
+            onItemClick={handleItemClick}
+            onRemove={handleRemove}
+            onCreateCustom={handleCreateCustom}
+            onDeleteCustom={handleDeleteCustom}
+          />
         </div>
 
-        {feedback && (
-          <div
-            className={`fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-lg px-4 py-2.5 text-sm font-medium shadow-lg ${
-              isDark ? 'bg-neutral-800 text-white' : 'bg-neutral-900 text-white'
-            }`}
-          >
-            {feedback}
+        <div className="order-1 lg:order-2">
+          <GradeTabs
+            theme={theme}
+            activeTab={activeTab}
+            tabNames={tabNames}
+            onChange={handleTabChange}
+            onRename={handleRenameTab}
+            onClearTab={handleClearTab}
+          />
+
+          <div className={`overflow-x-auto rounded-xl p-4 ${cardClass}`}>
+            <ScheduleGrid
+              theme={theme}
+              options={options}
+              placedIds={placedIds}
+              armedOption={armedOption}
+              colorAssignments={colorAssignments}
+              onRemove={handleRemove}
+              onCreateAndPlaceCustom={handleCreateAndPlaceCustom}
+            />
           </div>
-        )}
+
+          <GradeSummary theme={theme} credits={credits} hoursPerWeek={hoursPerWeek} placedCount={placedOptions.length} />
+        </div>
       </div>
+
+      {feedback && (
+        <div
+          className={`fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-lg px-4 py-2.5 text-sm font-medium shadow-lg ${
+            isDark ? 'bg-neutral-800 text-white' : 'bg-neutral-900 text-white'
+          }`}
+        >
+          {feedback}
+        </div>
+      )}
     </>
   );
 }

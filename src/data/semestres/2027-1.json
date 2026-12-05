@@ -1,0 +1,1748 @@
+{
+  "materias": [
+    {
+      "id": "ICP131",
+      "name": "Programação de Computadores I",
+      "shortName": "Prog I",
+      "credits": 4,
+      "teachers": "Carla Delgado",
+      "schedule": "Seg-Qua 10h-12h"
+    },
+    {
+      "id": "ICP132",
+      "name": "Processos de Software",
+      "shortName": "Processos",
+      "credits": 4,
+      "teachers": "Eldânae Teixeira",
+      "schedule": "Ter-Qui 10h-12h"
+    },
+    {
+      "id": "ICP133",
+      "name": "Fundamentos de Sistemas de Comp",
+      "shortName": "Fundamentos",
+      "credits": 4,
+      "teachers": "T1: Silvana Rossetto | T2: Gabriel Caldas",
+      "schedule": "T1: Ter-Qui 13h-15h | T2: Qua-Sex 8h-10h"
+    },
+    {
+      "id": "ICP134",
+      "name": "Números Inteiros Criptografia",
+      "shortName": "Cripto",
+      "credits": 4,
+      "teachers": "Matheus Adauto",
+      "schedule": "Seg-Qua 8h-10h"
+    },
+    {
+      "id": "ICP135",
+      "name": "Projeto de Carreira",
+      "shortName": "Projeto de Carreira",
+      "credits": 4,
+      "teachers": "Maria Luiza Campos",
+      "schedule": "Seg-Qua 13h-15h"
+    },
+    {
+      "id": "ICP136",
+      "name": "Introdução ao Pensamento Dedutivo",
+      "shortName": "IPD",
+      "credits": 4,
+      "teachers": "T1: João Carlos Pereira | T2: João Carlos Pereira",
+      "schedule": "T1: Ter-Qui 8h-10h | T2: Ter-Qui 10h-12h"
+    },
+    {
+      "id": "ICP141",
+      "name": "Programação de Computadores II",
+      "shortName": "Prog II",
+      "credits": 4,
+      "teachers": "T1: Hugo Musso | T2: Giseli Lopes",
+      "schedule": "T1: Qua-Sex 8h-10h | T2: A definir"
+    },
+    {
+      "id": "ICP142",
+      "name": "Organização de Dados I",
+      "shortName": "Org Dados",
+      "credits": 2,
+      "teachers": "Sergio Serra",
+      "schedule": "Ter 10h-12h"
+    },
+    {
+      "id": "ICP143",
+      "name": "Projeto Prático",
+      "shortName": "Projeto Prático",
+      "credits": 2,
+      "teachers": "Marcos Leipnitz",
+      "schedule": "Ter-Qui 13h-15h"
+    },
+    {
+      "id": "ICP144",
+      "name": "Matemática Discreta",
+      "shortName": "Discreta",
+      "credits": 4,
+      "teachers": "T1: Claudson Bornstein | T2: Matheus Adauto",
+      "schedule": "T1: Ter-Qui 8h-10h | T2: Seg-Qua 10h-12h"
+    },
+    {
+      "id": "ICP145",
+      "name": "Habilidades Sociais para o Trabalho",
+      "shortName": "Hab Soc",
+      "credits": 2,
+      "teachers": "Adriana Vivacqua",
+      "schedule": "Qui 10h-12h"
+    },
+    {
+      "id": "MAE111",
+      "name": "Cálculo Infinitesimal I",
+      "shortName": "Cálculo I",
+      "credits": 6,
+      "teachers": "Docente Externo",
+      "schedule": "Seg-Qua-Sex 10h-12h"
+    },
+    {
+      "id": "ICP115",
+      "name": "Álgebra Linear Algorítmica",
+      "shortName": "ALA",
+      "credits": 5,
+      "teachers": "Juliana Valério",
+      "schedule": "Seg-Qua 13h-15h; Sex 10h-12h"
+    },
+    {
+      "id": "ICP116",
+      "name": "Estrutura de Dados",
+      "shortName": "ED",
+      "credits": 4,
+      "teachers": "Claudson Bornstein",
+      "schedule": "Ter-Qui 10h-12h"
+    },
+    {
+      "id": "ICP237",
+      "name": "Introdução à Modelagem de Sistemas",
+      "shortName": "IMS",
+      "credits": 4,
+      "teachers": "Juliana França",
+      "schedule": "Ter-Qui 15h-17h"
+    },
+    {
+      "id": "ICP238",
+      "name": "Introdução à Computação Numérica",
+      "shortName": "ICN",
+      "credits": 2,
+      "teachers": "T1: Amaury Cruz | T2: Marcello Goulart",
+      "schedule": "T1: Ter 8h-10h | T2: Seg 13h-15h"
+    },
+    {
+      "id": "ICP239",
+      "name": "Programação Orientada a Objeto",
+      "shortName": "POO",
+      "credits": 4,
+      "teachers": "Vinícius Gusmão",
+      "schedule": "Ter-Qui 13h-15h"
+    },
+    {
+      "id": "MAE992",
+      "name": "Cálculo Integral e Diferencial II",
+      "shortName": "Cálculo II",
+      "credits": 4,
+      "teachers": "Docente Externo",
+      "schedule": "Seg-Qua 10h-12h"
+    },
+    {
+      "id": "ICP246",
+      "name": "Arquitet Comput e Sist Operac",
+      "shortName": "ArqComp e SO",
+      "credits": 4,
+      "teachers": "Valéria Bastos",
+      "schedule": "Ter-Qui 10h-12h"
+    },
+    {
+      "id": "ICP248",
+      "name": "Comput Científica e Análise de Dados",
+      "shortName": "COCADA",
+      "credits": 4,
+      "teachers": "João Paixão",
+      "schedule": "Qua-Sex 10h-12h"
+    },
+    {
+      "id": "ICP249",
+      "name": "Tecnologia e Sociedade",
+      "shortName": "TecSoc",
+      "credits": 4,
+      "teachers": "Jonice Oliveira",
+      "schedule": "Ter-Qui 13h-15h"
+    },
+    {
+      "id": "ICP489",
+      "name": "Banco de Dados I",
+      "shortName": "BD",
+      "credits": 4,
+      "teachers": "T1: Vivian Santos | T2: Giseli Lopes",
+      "schedule": "T1: Qua-Sex 8h-10h | T2: A definir"
+    },
+    {
+      "id": "MAD243",
+      "name": "Estatística e Probabilidade",
+      "shortName": "ProbEst",
+      "credits": 4,
+      "teachers": "Docente Externo",
+      "schedule": "Ter-Qui 8h-10h"
+    },
+    {
+      "id": "ICP123",
+      "name": "Linguagens Formais",
+      "shortName": "LF",
+      "credits": 4,
+      "teachers": "Hugo Nobrega",
+      "schedule": "Seg-Qua 13h-15h"
+    },
+    {
+      "id": "ICP350",
+      "name": "Modelagem e Aval de Desempenho",
+      "shortName": "AD",
+      "credits": 4,
+      "teachers": "Ronald Chiesse",
+      "schedule": "Seg-Qua 10h-12h"
+    },
+    {
+      "id": "ICP351",
+      "name": "Model Matemát e Computacional",
+      "shortName": "ModMat",
+      "credits": 4,
+      "teachers": "Daniel Alfaro",
+      "schedule": "Seg-Qua 8h-10h"
+    },
+    {
+      "id": "ICP353",
+      "name": "Computadores e Programação",
+      "shortName": "Comp Prog",
+      "credits": 4,
+      "teachers": "Valéria Bastos",
+      "schedule": "Ter-Qui 8h-10h"
+    },
+    {
+      "id": "ICP368",
+      "name": "Algoritmos e Grafos",
+      "shortName": "Alg Graf",
+      "credits": 4,
+      "teachers": "Vinícius Gusmão",
+      "schedule": "Ter-Qui 10h-12h"
+    },
+    {
+      "id": "ICP361",
+      "name": "Programação Concorrente",
+      "shortName": "Concorrente",
+      "credits": 4,
+      "teachers": "Gabriel Pereira",
+      "schedule": "Ter-Qui 8h-10h"
+    },
+    {
+      "id": "ICP362",
+      "name": "Redes de Computadores I",
+      "shortName": "Redes",
+      "credits": 4,
+      "teachers": "Gabriel Caldas",
+      "schedule": "Qua-Sex 10h-12h"
+    },
+    {
+      "id": "ICP363",
+      "name": "Introd Aprendizado de Máquina",
+      "shortName": "IML",
+      "credits": 4,
+      "teachers": "Silas Lima Filho",
+      "schedule": "Ter-Qui 13h-15h"
+    },
+    {
+      "id": "ICP365",
+      "name": "Otimização",
+      "shortName": "Otimização",
+      "credits": 4,
+      "teachers": "Luziane Mendonça",
+      "schedule": "Ter-Qui 10h-12h"
+    },
+    {
+      "id": "ICP370",
+      "name": "Lógica e Computabilidade",
+      "shortName": "Lógica",
+      "credits": 4,
+      "teachers": "Aloisio Pina",
+      "schedule": "Qua-Sex 8h-10h"
+    },
+    {
+      "id": "ICP472",
+      "name": "Metodologia da Pesquisa",
+      "shortName": "Met Pesq",
+      "credits": 4,
+      "teachers": "Carla Delgado",
+      "schedule": "Qua-Sex 10h-12h"
+    },
+    {
+      "id": "ICP473",
+      "name": "Segurança da Informação",
+      "shortName": "Seg Info",
+      "credits": 4,
+      "teachers": "Daniel Sadoc",
+      "schedule": "Qua-Sex 8h-10h"
+    },
+    {
+      "id": "ICPK01",
+      "name": "Trabalho de Conclusão do Curso",
+      "shortName": "TCC",
+      "credits": 2,
+      "teachers": "Orientador",
+      "schedule": "A definir"
+    },
+    {
+      "id": "ICP011",
+      "name": "Tóp Esp em Ciência de Dados I",
+      "shortName": "Tóp Esp Cie Dados I",
+      "credits": 4,
+      "teachers": "Carolina Marcelino",
+      "schedule": "Seg-Qua 8h-10h"
+    },
+    {
+      "id": "ICP012",
+      "name": "Tóp Esp em Ciência de Dados II",
+      "shortName": "Tóp Esp Cie Dados II",
+      "credits": 4,
+      "teachers": "Daniel Sadoc",
+      "schedule": "Qua-Sex 10h-12h"
+    },
+    {
+      "id": "ICP019",
+      "name": "Álgebra Linear Aplicada",
+      "shortName": "ALAplicada",
+      "credits": 4,
+      "teachers": "João Paixão",
+      "schedule": "Seg-Qua 13h-15h"
+    },
+    {
+      "id": "ICP025",
+      "name": "Computação em Nuvem",
+      "shortName": "Comp Nuvem",
+      "credits": 4,
+      "teachers": "Marcos Leipnitz",
+      "schedule": "A definir"
+    },
+    {
+      "id": "ICP038",
+      "name": "Fundamentos Processo Negócio",
+      "shortName": "Fund Processo Negócio",
+      "credits": 4,
+      "teachers": "Juliana França",
+      "schedule": "A definir"
+    },
+    {
+      "id": "ICP102",
+      "name": "Tecn para Grandes Vol de Dados",
+      "shortName": "Tec Grande Vol Dados",
+      "credits": 4,
+      "teachers": "Vivian Santos",
+      "schedule": "A definir"
+    },
+    {
+      "id": "ICP103",
+      "name": "Análise de Risco",
+      "shortName": "Análise de Risco",
+      "credits": 4,
+      "teachers": "Eber Schmitz, Daniel Sadoc",
+      "schedule": "Ter-Qui 10h-12h"
+    },
+    {
+      "id": "ICP357",
+      "name": "Data Warehousing e Intel Negóc",
+      "shortName": "DW",
+      "credits": 4,
+      "teachers": "Sem Docente",
+      "schedule": "A definir"
+    },
+    {
+      "id": "ICP101",
+      "name": "Introd Análise Suporte Decisão",
+      "shortName": "Intro Análise Sup Decisão",
+      "credits": 4,
+      "teachers": "Aloisio Pina",
+      "schedule": "Qua-Sex 10h-12h"
+    },
+    {
+      "id": "ICP367",
+      "name": "Sistemas Distribuídos",
+      "shortName": "Sistemas Distribuídos",
+      "credits": 4,
+      "teachers": "Ronald Chiesse",
+      "schedule": "A definir"
+    },
+    {
+      "id": "ICP465",
+      "name": "Tóp Esp Informática Sociedade",
+      "shortName": "Tóp Esp Info Soc",
+      "credits": 4,
+      "teachers": "Jonice Oliveira",
+      "schedule": "Ter-Qui 15h-17h"
+    },
+    {
+      "id": "ICP491",
+      "name": "Banco de Dados II",
+      "shortName": "BD II",
+      "credits": 4,
+      "teachers": "Sergio Serra, Maria Luiza Campos",
+      "schedule": "A definir"
+    },
+    {
+      "id": "ICP532",
+      "name": "Mineração de Dados",
+      "shortName": "Min Dados",
+      "credits": 4,
+      "teachers": "Sem Docente",
+      "schedule": "A definir"
+    },
+    {
+      "id": "ICP605",
+      "name": "Recuperação de Informação",
+      "shortName": "Rec Info",
+      "credits": 4,
+      "teachers": "Sem Docente",
+      "schedule": "A definir"
+    },
+    {
+      "id": "ICP616",
+      "name": "Interação Humano-computador",
+      "shortName": "IHC",
+      "credits": 4,
+      "teachers": "Adriana Vivacqua",
+      "schedule": "Ter 13h-15h e 15h-17h"
+    },
+    {
+      "id": "ICP622",
+      "name": "Program Paralela e Distribuída",
+      "shortName": "Prog Paralela",
+      "credits": 4,
+      "teachers": "Gabriel Pereira",
+      "schedule": "Seg 8h-10h e 10h-12h"
+    },
+    {
+      "id": "ICP631",
+      "name": "Tóp Esp em Sistemas Inteligentes I",
+      "shortName": "Tóp Esp Sist Intel I",
+      "credits": 4,
+      "teachers": "Carolina Marcelino",
+      "schedule": "Seg-Qua 8h-10h"
+    },
+    {
+      "id": "ICP705",
+      "name": "Ambientes de Programação Paralela",
+      "shortName": "Amb Prog Paralela",
+      "credits": 4,
+      "teachers": "Marcos Leipnitz",
+      "schedule": "A definir"
+    },
+    {
+      "id": "ICP711",
+      "name": "Tóp Esp Sistemas de Computação I",
+      "shortName": "Tóp Esp Sist Comp I",
+      "credits": 4,
+      "teachers": "Carolina Marcelino",
+      "schedule": "Seg-Qua 8h-10h"
+    },
+    {
+      "id": "ICP712",
+      "name": "Tóp Esp Sistemas Computação II",
+      "shortName": "Tóp Esp Sist Comp II",
+      "credits": 4,
+      "teachers": "Marcos Leipnitz",
+      "schedule": "A definir"
+    },
+    {
+      "id": "ICP731",
+      "name": "Fundamentos de Ciência de Dados",
+      "shortName": "Fund Ciência de Dados",
+      "credits": 4,
+      "teachers": "Sergio Serra",
+      "schedule": "A definir"
+    },
+    {
+      "id": "ICP742",
+      "name": "Recuperação da Informação",
+      "shortName": "Rec Info (PPGI)",
+      "credits": 4,
+      "teachers": "Sem Docente",
+      "schedule": "A definir"
+    },
+    {
+      "id": "ICP746",
+      "name": "Top Esp Met Tec Computação I",
+      "shortName": "Top Esp Met Tec Comp I",
+      "credits": 4,
+      "teachers": "Vivian Santos",
+      "schedule": "A definir"
+    },
+    {
+      "id": "ICP763",
+      "name": "Estruturas de Dados e Algoritmos",
+      "shortName": "Estr Dados e Alg",
+      "credits": 4,
+      "teachers": "Mitre Dourado",
+      "schedule": "Ter-Qui 15h-17h"
+    },
+    {
+      "id": "ICP791",
+      "name": "Técnicas de Elaboração de Trabalho Científico",
+      "shortName": "Téc Trab Científico",
+      "credits": 4,
+      "teachers": "Adriana Vivacqua",
+      "schedule": "Ter 8h-10h e 10h-12h"
+    },
+    {
+      "id": "MAB760",
+      "name": "Álgebra Linear Computacional",
+      "shortName": "Álg Lin Comp",
+      "credits": 4,
+      "teachers": "João Paixão",
+      "schedule": "Seg-Qua 13h-15h"
+    }
+  ],
+  "turmas": [
+    {
+      "subjectId": "ICP131",
+      "period": 1,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Carla Delgado",
+          "slots": [
+            {
+              "day": "SEG",
+              "time": "10-12h"
+            },
+            {
+              "day": "QUA",
+              "time": "10-12h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP132",
+      "period": 1,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Eldânae Teixeira",
+          "slots": [
+            {
+              "day": "TER",
+              "time": "10-12h"
+            },
+            {
+              "day": "QUI",
+              "time": "10-12h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP133",
+      "period": 1,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Silvana Rossetto",
+          "slots": [
+            {
+              "day": "TER",
+              "time": "13-15h"
+            },
+            {
+              "day": "QUI",
+              "time": "13-15h"
+            }
+          ]
+        },
+        {
+          "code": "T2",
+          "teacher": "Gabriel Caldas",
+          "slots": [
+            {
+              "day": "QUA",
+              "time": "08-10h"
+            },
+            {
+              "day": "SEX",
+              "time": "08-10h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP134",
+      "period": 1,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Matheus Adauto",
+          "slots": [
+            {
+              "day": "SEG",
+              "time": "08-10h"
+            },
+            {
+              "day": "QUA",
+              "time": "08-10h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP135",
+      "period": 1,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Maria Luiza Campos",
+          "slots": [
+            {
+              "day": "SEG",
+              "time": "13-15h"
+            },
+            {
+              "day": "QUA",
+              "time": "13-15h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP136",
+      "period": 1,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "João Carlos Pereira",
+          "slots": [
+            {
+              "day": "TER",
+              "time": "08-10h"
+            },
+            {
+              "day": "QUI",
+              "time": "08-10h"
+            }
+          ]
+        },
+        {
+          "code": "T2",
+          "teacher": "João Carlos Pereira",
+          "slots": [
+            {
+              "day": "TER",
+              "time": "10-12h"
+            },
+            {
+              "day": "QUI",
+              "time": "10-12h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP141",
+      "period": 2,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Hugo Musso",
+          "slots": [
+            {
+              "day": "QUA",
+              "time": "08-10h"
+            },
+            {
+              "day": "SEX",
+              "time": "08-10h"
+            }
+          ]
+        },
+        {
+          "code": "T2",
+          "teacher": "Giseli Lopes",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP142",
+      "period": 2,
+      "hours": 2,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Sergio Serra",
+          "slots": [
+            {
+              "day": "TER",
+              "time": "10-12h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP143",
+      "period": 2,
+      "hours": 2,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Marcos Leipnitz",
+          "slots": [
+            {
+              "day": "TER",
+              "time": "13-15h"
+            },
+            {
+              "day": "QUI",
+              "time": "13-15h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP144",
+      "period": 2,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Claudson Bornstein",
+          "slots": [
+            {
+              "day": "TER",
+              "time": "08-10h"
+            },
+            {
+              "day": "QUI",
+              "time": "08-10h"
+            }
+          ]
+        },
+        {
+          "code": "T2",
+          "teacher": "Matheus Adauto",
+          "slots": [
+            {
+              "day": "SEG",
+              "time": "10-12h"
+            },
+            {
+              "day": "QUA",
+              "time": "10-12h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP145",
+      "period": 2,
+      "hours": 2,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Adriana Vivacqua",
+          "slots": [
+            {
+              "day": "QUI",
+              "time": "10-12h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "MAE111",
+      "period": 2,
+      "hours": 6,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Docente Externo",
+          "slots": [
+            {
+              "day": "SEG",
+              "time": "10-12h"
+            },
+            {
+              "day": "QUA",
+              "time": "10-12h"
+            },
+            {
+              "day": "SEX",
+              "time": "10-12h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP115",
+      "period": 3,
+      "hours": 6,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Juliana Valério",
+          "slots": [
+            {
+              "day": "SEG",
+              "time": "13-15h"
+            },
+            {
+              "day": "QUA",
+              "time": "13-15h"
+            },
+            {
+              "day": "SEX",
+              "time": "10-12h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP116",
+      "period": 3,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Claudson Bornstein",
+          "slots": [
+            {
+              "day": "TER",
+              "time": "10-12h"
+            },
+            {
+              "day": "QUI",
+              "time": "10-12h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP237",
+      "period": 3,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Juliana França",
+          "slots": [
+            {
+              "day": "TER",
+              "time": "15-17h"
+            },
+            {
+              "day": "QUI",
+              "time": "15-17h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP238",
+      "period": 3,
+      "hours": 2,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Amaury Cruz",
+          "slots": [
+            {
+              "day": "TER",
+              "time": "08-10h"
+            }
+          ]
+        },
+        {
+          "code": "T2",
+          "teacher": "Marcello Goulart",
+          "slots": [
+            {
+              "day": "SEG",
+              "time": "13-15h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP239",
+      "period": 3,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Vinícius Gusmão",
+          "slots": [
+            {
+              "day": "TER",
+              "time": "13-15h"
+            },
+            {
+              "day": "QUI",
+              "time": "13-15h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "MAE992",
+      "period": 3,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Docente Externo",
+          "slots": [
+            {
+              "day": "SEG",
+              "time": "10-12h"
+            },
+            {
+              "day": "QUA",
+              "time": "10-12h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP246",
+      "period": 4,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Valéria Bastos",
+          "slots": [
+            {
+              "day": "TER",
+              "time": "10-12h"
+            },
+            {
+              "day": "QUI",
+              "time": "10-12h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP248",
+      "period": 4,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "João Paixão",
+          "slots": [
+            {
+              "day": "QUA",
+              "time": "10-12h"
+            },
+            {
+              "day": "SEX",
+              "time": "10-12h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP249",
+      "period": 4,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Jonice Oliveira",
+          "slots": [
+            {
+              "day": "TER",
+              "time": "13-15h"
+            },
+            {
+              "day": "QUI",
+              "time": "13-15h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP489",
+      "period": 4,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Vivian Santos",
+          "slots": [
+            {
+              "day": "QUA",
+              "time": "08-10h"
+            },
+            {
+              "day": "SEX",
+              "time": "08-10h"
+            }
+          ]
+        },
+        {
+          "code": "T2",
+          "teacher": "Giseli Lopes",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "subjectId": "MAD243",
+      "period": 4,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Docente Externo",
+          "slots": [
+            {
+              "day": "TER",
+              "time": "08-10h"
+            },
+            {
+              "day": "QUI",
+              "time": "08-10h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP123",
+      "period": 5,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Hugo Nobrega",
+          "slots": [
+            {
+              "day": "SEG",
+              "time": "13-15h"
+            },
+            {
+              "day": "QUA",
+              "time": "13-15h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP350",
+      "period": 5,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Ronald Chiesse",
+          "slots": [
+            {
+              "day": "SEG",
+              "time": "10-12h"
+            },
+            {
+              "day": "QUA",
+              "time": "10-12h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP351",
+      "period": 5,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Daniel Alfaro",
+          "slots": [
+            {
+              "day": "SEG",
+              "time": "08-10h"
+            },
+            {
+              "day": "QUA",
+              "time": "08-10h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP353",
+      "period": 5,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Valéria Bastos",
+          "slots": [
+            {
+              "day": "TER",
+              "time": "08-10h"
+            },
+            {
+              "day": "QUI",
+              "time": "08-10h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP368",
+      "period": 5,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Vinícius Gusmão",
+          "slots": [
+            {
+              "day": "TER",
+              "time": "10-12h"
+            },
+            {
+              "day": "QUI",
+              "time": "10-12h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP361",
+      "period": 6,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Gabriel Pereira",
+          "slots": [
+            {
+              "day": "TER",
+              "time": "08-10h"
+            },
+            {
+              "day": "QUI",
+              "time": "08-10h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP362",
+      "period": 6,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Gabriel Caldas",
+          "slots": [
+            {
+              "day": "QUA",
+              "time": "10-12h"
+            },
+            {
+              "day": "SEX",
+              "time": "10-12h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP363",
+      "period": 6,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Silas Lima Filho",
+          "slots": [
+            {
+              "day": "TER",
+              "time": "13-15h"
+            },
+            {
+              "day": "QUI",
+              "time": "13-15h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP365",
+      "period": 6,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Luziane Mendonça",
+          "slots": [
+            {
+              "day": "TER",
+              "time": "10-12h"
+            },
+            {
+              "day": "QUI",
+              "time": "10-12h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP370",
+      "period": 6,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Aloisio Pina",
+          "slots": [
+            {
+              "day": "QUA",
+              "time": "08-10h"
+            },
+            {
+              "day": "SEX",
+              "time": "08-10h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP472",
+      "period": 7,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Carla Delgado",
+          "slots": [
+            {
+              "day": "QUA",
+              "time": "10-12h"
+            },
+            {
+              "day": "SEX",
+              "time": "10-12h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP473",
+      "period": 7,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Daniel Sadoc",
+          "slots": [
+            {
+              "day": "QUA",
+              "time": "08-10h"
+            },
+            {
+              "day": "SEX",
+              "time": "08-10h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICPK01",
+      "period": 8,
+      "hours": 0,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Orientador",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP011",
+      "period": 0,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Carolina Marcelino",
+          "slots": [
+            {
+              "day": "SEG",
+              "time": "08-10h"
+            },
+            {
+              "day": "QUA",
+              "time": "08-10h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP012",
+      "period": 0,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Daniel Sadoc",
+          "slots": [
+            {
+              "day": "QUA",
+              "time": "10-12h"
+            },
+            {
+              "day": "SEX",
+              "time": "10-12h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP019",
+      "period": 0,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "João Paixão",
+          "slots": [
+            {
+              "day": "SEG",
+              "time": "13-15h"
+            },
+            {
+              "day": "QUA",
+              "time": "13-15h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP025",
+      "period": 0,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Marcos Leipnitz",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP038",
+      "period": 0,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Juliana França",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP102",
+      "period": 0,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Vivian Santos",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP103",
+      "period": 0,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Eber Schmitz, Daniel Sadoc",
+          "slots": [
+            {
+              "day": "TER",
+              "time": "10-12h"
+            },
+            {
+              "day": "QUI",
+              "time": "10-12h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP357",
+      "period": 0,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Sem Docente",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP101",
+      "period": 0,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Aloisio Pina",
+          "slots": [
+            {
+              "day": "QUA",
+              "time": "10-12h"
+            },
+            {
+              "day": "SEX",
+              "time": "10-12h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP367",
+      "period": 0,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Ronald Chiesse",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP465",
+      "period": 0,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Jonice Oliveira",
+          "slots": [
+            {
+              "day": "TER",
+              "time": "15-17h"
+            },
+            {
+              "day": "QUI",
+              "time": "15-17h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP491",
+      "period": 0,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Sergio Serra, Maria Luiza Campos",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP532",
+      "period": 0,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Sem Docente",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP605",
+      "period": 0,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Sem Docente",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP616",
+      "period": 0,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Adriana Vivacqua",
+          "slots": [
+            {
+              "day": "TER",
+              "time": "13-15h"
+            },
+            {
+              "day": "TER",
+              "time": "15-17h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP622",
+      "period": 0,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Gabriel Pereira",
+          "slots": [
+            {
+              "day": "SEG",
+              "time": "08-10h"
+            },
+            {
+              "day": "SEG",
+              "time": "10-12h"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ppgiTurmas": [
+    {
+      "subjectId": "ICP631",
+      "program": "mestrado",
+      "area": "",
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Carolina Marcelino",
+          "slots": [
+            {
+              "day": "SEG",
+              "time": "08-10h"
+            },
+            {
+              "day": "QUA",
+              "time": "08-10h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP705",
+      "program": "mestrado",
+      "area": "",
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Marcos Leipnitz",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP711",
+      "program": "mestrado",
+      "area": "SC",
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Carolina Marcelino",
+          "slots": [
+            {
+              "day": "SEG",
+              "time": "08-10h"
+            },
+            {
+              "day": "QUA",
+              "time": "08-10h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP712",
+      "program": "mestrado",
+      "area": "SC",
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Marcos Leipnitz",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP731",
+      "program": "mestrado",
+      "area": "",
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Sergio Serra",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP742",
+      "program": "mestrado",
+      "area": "MT",
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Sem Docente",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP746",
+      "program": "mestrado",
+      "area": "MT",
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Vivian Santos",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP763",
+      "program": "mestrado",
+      "area": "",
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Mitre Dourado",
+          "slots": [
+            {
+              "day": "TER",
+              "time": "15-17h"
+            },
+            {
+              "day": "QUI",
+              "time": "15-17h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP791",
+      "program": "mestrado",
+      "area": "",
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Adriana Vivacqua",
+          "slots": [
+            {
+              "day": "TER",
+              "time": "08-10h"
+            },
+            {
+              "day": "TER",
+              "time": "10-12h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "MAB760",
+      "program": "mestrado",
+      "area": "",
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "João Paixão",
+          "slots": [
+            {
+              "day": "SEG",
+              "time": "13-15h"
+            },
+            {
+              "day": "QUA",
+              "time": "13-15h"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

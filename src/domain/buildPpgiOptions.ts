@@ -1,4 +1,5 @@
-import type { DisciplineOption } from './buildDisciplineOptions';
+import { fallbackEntry, type DisciplineOption } from './buildDisciplineOptions';
+import type { OfferSubject } from '../types/semester.types';
 
 export interface PpgiSubject {
   id: string;
@@ -21,12 +22,17 @@ export interface PpgiSchedule {
   turmas: PpgiTurma[];
 }
 
-export function buildPpgiOptions(subjects: PpgiSubject[], schedules: PpgiSchedule[]): DisciplineOption[] {
+export function buildPpgiOptions(
+  subjects: PpgiSubject[],
+  schedules: PpgiSchedule[],
+  materias: OfferSubject[] = [],
+): DisciplineOption[] {
   const subjectById = new Map(subjects.map((subject) => [subject.id, subject]));
   const options: DisciplineOption[] = [];
 
   for (const schedule of schedules) {
-    const subject = subjectById.get(schedule.subjectId);
+    const subject =
+      subjectById.get(schedule.subjectId) ?? fallbackEntry(materias, schedule.subjectId, schedule.hours);
     if (!subject) continue;
 
     schedule.turmas.forEach((turma, index) => {

@@ -15,6 +15,7 @@ interface DisciplineListItemProps {
 }
 
 function formatSlots(slots: { day: string; time: string }[]): string {
+  if (slots.length === 0) return 'Horário a definir';
   const dayGroupsByTime = new Map<string, string[]>();
   for (const slot of slots) {
     const days = dayGroupsByTime.get(slot.time) ?? [];
