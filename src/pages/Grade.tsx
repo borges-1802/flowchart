@@ -240,7 +240,7 @@ export function Grade() {
               onClearTab={handleClearTab}
             />
 
-            <div className={`custom-scrollbar overflow-x-auto rounded-xl p-4 ${cardClass}`}>
+            <div className={`overflow-x-auto rounded-xl p-4 ${cardClass}`}>
               <ScheduleGrid
                 theme={theme}
                 options={options}

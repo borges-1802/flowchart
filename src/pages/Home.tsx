@@ -185,7 +185,8 @@ export function Home() {
   if (!selected) return;
 
   setSelectedElectives((current) => {
-    const { [slot.id]: _removed, ...rest } = current;
+    const rest = { ...current };
+    delete rest[slot.id];
     return rest;
   });
 

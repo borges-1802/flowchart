@@ -8,7 +8,7 @@ const steps = [
   },
   {
     title: 'Clique de novo',
-    text: 'na mesma disciplina (já selecionada) pra marcar como concluída ou desmarcar. Só é possível concluir se os pré-requisitos já tiverem sido cumpridos.',
+    text: 'na mesma disciplina (já selecionada) pra mudar o status: disponível vira concluída, concluída vira cursando, e cursando volta a disponível. Só é possível concluir se os pré-requisitos já tiverem sido cumpridos.',
   },
   {
     title: 'Clique fora',
@@ -95,6 +95,7 @@ const legendLeft = [
 
 const legendRight = [
   { color: 'bg-green-500', label: 'Concluída' },
+  { color: 'bg-yellow-400', label: 'Cursando' },
   { color: 'bg-blue-500', label: 'Pré-requisito da selecionada' },
   { color: 'bg-pink-500', label: 'Vaga de eletiva do curso' },
   { color: 'bg-zinc-600', label: 'Vaga de livre escolha' },

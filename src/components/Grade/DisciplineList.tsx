@@ -116,7 +116,7 @@ export function DisciplineList({
         {hasCustom && <option value="livre">Livre (criadas)</option>}
       </select>
 
-      <div className="custom-scrollbar flex flex-1 flex-col gap-1 overflow-y-auto">
+      <div className="flex flex-1 flex-col gap-1 overflow-y-auto">
         {filteredOptions.map((option) => (
           <DisciplineListItem
             key={option.id}

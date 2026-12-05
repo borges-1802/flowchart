@@ -34,7 +34,10 @@ export function SelectElectiveModal({ slot, theme, onSelect, onClose, usedIds }:
 
   const listItemHoverClass = isDark ? 'hover:bg-neutral-800' : 'hover:bg-neutral-100';
 
-  const pool = slot.kind === 'condicionada' ? electives : slot.kind === 'humanidades' ? humanities : [];
+  const pool = useMemo(
+    () => (slot.kind === 'condicionada' ? electives : slot.kind === 'humanidades' ? humanities : []),
+    [slot.kind],
+  );
 
   const filteredOptions = useMemo(() => {
     const query = searchQuery.toLowerCase();

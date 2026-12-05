@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Sun, Moon, Menu, ChartBar, CalendarDays, Info, Download, ClipboardList, Check, X } from 'lucide-react';
 import { usePwaInstall } from '../hooks/usePwaInstall';
@@ -12,6 +12,10 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
   const { canInstall, isInstalled, promptInstall } = usePwaInstall();
   const isDark = theme === 'dark';
   const hoverClass = isDark ? 'hover:bg-white/10' : 'hover:bg-black/5';
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   function closeMenu() {
     setIsMenuOpen(false);

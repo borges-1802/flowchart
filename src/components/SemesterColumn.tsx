@@ -88,7 +88,11 @@ export function SemesterColumn({
         type="button"
         onClick={(event) => {
           event.stopPropagation();
-          isComplete ? onUncompleteAll() : onCompleteAll();
+          if (isComplete) {
+            onUncompleteAll();
+          } else {
+            onCompleteAll();
+          }
         }}
         className={`col-span-3 mt-2 w-full rounded-lg border py-1.5 text-[11px] font-medium transition-colors sm:col-span-1 ${
           isComplete

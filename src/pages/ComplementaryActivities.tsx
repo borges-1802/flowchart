@@ -80,7 +80,7 @@ export function ComplementaryActivities() {
             </div>
             {isComplete && (
               <p className="mt-2 text-sm font-medium text-green-500">
-                Você já atingiu as {GOAL_HOURS}h! Já tá podendo solicitar a inclusão das atividades complementares preenchando o formulário e enviando email para a COAC.
+                Você já atingiu as {GOAL_HOURS}h! Já tá podendo solicitar a inclusão das atividades complementares preenchendo o formulário e enviando email para a COAC.
               </p>
             )}
           </div>

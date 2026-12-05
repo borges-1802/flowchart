@@ -96,6 +96,7 @@ async function reconcileInstalledState() {
       notify();
     }
   } catch {
+    // API indisponível ou recusada pelo navegador: mantém o estado atual.
   }
 }
 
