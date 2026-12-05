@@ -15,6 +15,7 @@ import { getSubjectStatus } from '../domain/getSubjectStatus';
 import { computeCreditsSummary } from '../domain/creditsSummary';
 import { findSubjectLike } from '../domain/findSubjectLike';
 import { migrateRenamedSubjects, syncSelectedElectiveNames } from '../domain/renamedSubjects';
+import { cascadeUncomplete } from '../domain/cascadeUncomplete';
 
 import subjectsData from '../data/subjects.json';
 import electiveSlotsData from '../data/electiveSlots.json';
@@ -44,6 +45,11 @@ const nameById = new Map<string, string>([
   ...electives.map((option): [string, string] => [option.id, option.name]),
   ...humanities.map((option): [string, string] => [option.id, option.name]),
 ]);
+const preRequisitesById = new Map<string, string[]>([
+  ...electives.map((option): [string, string[]] => [option.id, option.preRequisites ?? []]),
+  ...subjects.map((subject): [string, string[]] => [subject.id, subject.preRequisites]),
+]);
+const getPreRequisitesById = (id: string) => preRequisitesById.get(id) ?? [];
 const periods = [
   ...new Set([...subjects.map((subject) => subject.period), ...electiveSlots.map((slot) => slot.period)]),
 ].sort((a, b) => a - b);
@@ -64,11 +70,26 @@ export function Home() {
     {},
   );
   const [openSlotId, setOpenSlotId] = useState<string | null>(null);
+  const [cascadeNotice, setCascadeNotice] = useState<string[] | null>(null);
+  const cascadeNoticeRef = useRef<HTMLDivElement>(null);
   const fluxogramaRef = useRef<HTMLDivElement>(null);
   const portraitRef = useRef<HTMLDivElement>(null);
 
   function handleToggleTheme() {
     setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
+  }
+
+  /** Desmarca as disciplinas e, em cascata, as concluídas que dependiam delas. */
+  function uncomplete(ids: string[]) {
+    const result = cascadeUncomplete(ids, completedIds, getPreRequisitesById);
+    setCompletedIds(result.completedIds);
+    setCascadeNotice(result.alsoUncompleted.length > 0 ? result.alsoUncompleted : null);
+  }
+
+  function handleKeepCascaded() {
+    if (!cascadeNotice) return;
+    setCompletedIds((current) => [...new Set([...current, ...cascadeNotice])]);
+    setCascadeNotice(null);
   }
 
   function handleEntityClick(id: string, preRequisites: string[]) {
@@ -78,12 +99,12 @@ export function Home() {
       const isInProgress = inProgressIds.includes(id);
 
       if (isInProgress) {
-      setInProgressIds((current) => current.filter((inProgressId) => inProgressId !== id));
-    } else if (isCompleted) {
-      setCompletedIds((current) => current.filter((completedId) => completedId !== id));
-      setInProgressIds((current) => [...current, id]);
-    } else if (isAvailable) {
-      setCompletedIds((current) => [...current, id]);
+        setInProgressIds((current) => current.filter((inProgressId) => inProgressId !== id));
+      } else if (isCompleted) {
+        uncomplete([id]);
+        setInProgressIds((current) => [...current, id]);
+      } else if (isAvailable) {
+        setCompletedIds((current) => [...current, id]);
       }
       setSelectedId(null);
       return;
@@ -159,8 +180,7 @@ export function Home() {
   }
 
   function handleUncompleteColumn(period: number) {
-    const idsToRemove = new Set(getPeriodIds(period));
-    setCompletedIds((current) => current.filter((id) => !idsToRemove.has(id)));
+    uncomplete(getPeriodIds(period));
   }
 
   const isDark = theme === 'dark';
@@ -194,7 +214,7 @@ export function Home() {
     return rest;
   });
 
-  setCompletedIds((current) => current.filter((id) => id !== selected.id));
+  uncomplete([selected.id]);
 
   if (selectedId === selected.id) {
     setSelectedId(null);
@@ -211,6 +231,23 @@ export function Home() {
   useEffect(() => {
     document.body.style.backgroundColor = isDark ? '#0a0a0a' : '#fafafa';
   }, [isDark]);
+
+  useEffect(() => {
+    if (!cascadeNotice) return;
+    const timer = setTimeout(() => setCascadeNotice(null), 7000);
+
+    function handleOutsidePointer(event: PointerEvent) {
+      if (cascadeNoticeRef.current && !cascadeNoticeRef.current.contains(event.target as Node)) {
+        setCascadeNotice(null);
+      }
+    }
+    document.addEventListener('pointerdown', handleOutsidePointer);
+
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('pointerdown', handleOutsidePointer);
+    };
+  }, [cascadeNotice]);
 
   return (
     <div
@@ -273,6 +310,29 @@ export function Home() {
       <div className="flex justify-center px-4 pb-4 pt-2">
         <ExportButton landscapeRef={fluxogramaRef} portraitRef={portraitRef} isDark={isDark} />
       </div>
+
+      {cascadeNotice && (
+        <div
+          ref={cascadeNoticeRef}
+          role="status"
+          onClick={(event) => event.stopPropagation()}
+          className={`fixed bottom-4 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-start gap-3 rounded-lg px-4 py-3 text-sm shadow-lg ${
+            isDark ? 'bg-neutral-800 text-white' : 'bg-neutral-900 text-white'
+          }`}
+        >
+          <p className="flex-1">
+            Também desmarquei os pós requisitos:{' '}
+            <span className="font-semibold">{cascadeNotice.map((id) => nameById.get(id) ?? id).join(', ')}</span>.
+          </p>
+          <button
+            type="button"
+            onClick={handleKeepCascaded}
+            className="shrink-0 rounded-md bg-white/15 px-2.5 py-1 text-xs font-semibold hover:bg-white/25"
+          >
+            Manter marcadas
+          </button>
+        </div>
+      )}
 
       {selectedSubject && <SubjectDetailPanel theme={theme} subject={selectedSubject} nameById={nameById} />}
 

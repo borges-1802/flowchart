@@ -8,7 +8,7 @@ const steps = [
   },
   {
     title: 'Clique de novo',
-    text: 'na mesma disciplina (já selecionada) pra mudar o status: disponível vira concluída, concluída vira cursando, e cursando volta a disponível. Só é possível concluir se os pré-requisitos já tiverem sido cumpridos.',
+    text: 'na mesma disciplina (já selecionada) pra mudar o status: disponível vira concluída, concluída vira cursando, e cursando volta a disponível. Só é possível concluir se os pré-requisitos já tiverem sido cumpridos. Ao desmarcar uma concluída, o que dependia dela também é desmarcado; o aviso que aparece embaixo permite manter.',
   },
   {
     title: 'Clique fora',
