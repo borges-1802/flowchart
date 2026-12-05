@@ -26,13 +26,13 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
       <div>
           <Link
           to="/"
-          className={`m-0 text-3xl font-bold`}
+          className={`m-0 whitespace-nowrap text-3xl font-bold`}
         >
           Flowchart BCC
         </Link>
       </div>
 
-      <div className="hidden items-center gap-2 sm:flex">
+      <div className="hidden items-center gap-2 md:flex">
         <Link
           to="/"
           className={`rounded-lg px-3 py-2 text-sm font-medium text-current ${hoverClass}`}
@@ -72,14 +72,14 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
         type="button"
         aria-label={isMenuOpen ? 'Fechar menu' : 'Abrir menu'}
         onClick={() => setIsMenuOpen((open) => !open)}
-        className={`flex h-9 w-9 items-center justify-center rounded-lg text-current sm:hidden ${hoverClass}`}
+        className={`flex h-9 w-9 items-center justify-center rounded-lg text-current md:hidden ${hoverClass}`}
       >
         {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
 
       {isMenuOpen && (
         <div
-          className={`absolute right-4 top-full z-50 mt-2 flex w-48 flex-col gap-1 rounded-lg border p-2 shadow-lg sm:hidden ${
+          className={`absolute right-4 top-full z-50 mt-2 flex w-48 flex-col gap-1 rounded-lg border p-2 shadow-lg md:hidden ${
             isDark ? 'border-neutral-800 bg-neutral-900' : 'border-neutral-200 bg-white'
           }`}
         >
