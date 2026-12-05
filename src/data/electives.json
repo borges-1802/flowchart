@@ -755,9 +755,9 @@
     "advice": ""
   },
   {
-    "id": "ICP359",
-    "name": "Introd ao Suporte à Decisão",
-    "shortName": "Intro Suporte Decisão",
+    "id": "ICP101",
+    "name": "Introd Análise Suporte Decisão",
+    "shortName": "Intro Análise Sup Decisão",
     "preRequisites": [
       "MAD243"
     ],

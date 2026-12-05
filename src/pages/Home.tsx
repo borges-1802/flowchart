@@ -14,6 +14,7 @@ import { ExportPortraitGrid } from '../components/ExportPortraitGrid';
 import { getSubjectStatus } from '../domain/getSubjectStatus';
 import { computeCreditsSummary } from '../domain/creditsSummary';
 import { findSubjectLike } from '../domain/findSubjectLike';
+import { migrateRenamedSubjects, syncSelectedElectiveNames } from '../domain/renamedSubjects';
 
 import subjectsData from '../data/subjects.json';
 import electiveSlotsData from '../data/electiveSlots.json';
@@ -35,6 +36,9 @@ const subjects = subjectsData as Subject[];
 const electiveSlots = electiveSlotsData as ElectiveSlot[];
 const electives = electivesData as ElectiveOption[];
 const humanities = humanitiesData as HumanitiesOption[];
+
+migrateRenamedSubjects();
+syncSelectedElectiveNames([...electives, ...humanities]);
 const nameById = new Map<string, string>([
   ...subjects.map((subject): [string, string] => [subject.id, subject.name]),
   ...electives.map((option): [string, string] => [option.id, option.name]),
