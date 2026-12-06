@@ -134,6 +134,14 @@ export function Home() {
 
   function handleSelectElective(option: { id: string; name: string; shortName: string }) {
     if (!openSlotId) return;
+
+    const previous = selectedElectives[openSlotId];
+    if (previous && previous.id !== option.id) {
+      uncomplete([previous.id]);
+      setInProgressIds((current) => current.filter((id) => id !== previous.id));
+      if (selectedId === previous.id) setSelectedId(null);
+    }
+
     setSelectedElectives((current) => ({ ...current, [openSlotId]: option }));
     setOpenSlotId(null);
   }
@@ -215,6 +223,7 @@ export function Home() {
   });
 
   uncomplete([selected.id]);
+  setInProgressIds((current) => current.filter((id) => id !== selected.id));
 
   if (selectedId === selected.id) {
     setSelectedId(null);
