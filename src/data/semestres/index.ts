@@ -15,20 +15,19 @@ export interface Semester {
  * Para atualizar a oferta, substitua o JSON do semestre. Para um semestre novo,
  * crie o JSON (mesmo formato) e acrescente uma entrada aqui.
  */
-const PUBLISHED_SEMESTERS: Semester[] = [{ id: '2026-2', label: '2026.2', offer: oferta20262 as SemesterOffer }];
+const PUBLISHED_SEMESTERS: Semester[] = [
+  { id: '2026-2', label: '2026.2', offer: oferta20262 as SemesterOffer },
+  {
+    id: '2027-1',
+    label: '2027.1',
+    note: 'Horários e turmas ainda podem mudar',
+    offer: oferta20271 as SemesterOffer,
+  },
+];
 
-/**
- * Semestres em preparação: aparecem só no `npm run dev` e ficam fora do build publicado.
- * Para publicar, mova a entrada para PUBLISHED_SEMESTERS.
- */
 const DRAFT_SEMESTERS: Semester[] = import.meta.env.DEV
   ? [
-      {
-        id: '2027-1',
-        label: '2027.1',
-        note: 'Horários e turmas ainda podem mudar',
-        offer: oferta20271 as SemesterOffer,
-      },
+      // { id: '2027-2', label: '2027.2', note: 'Horários e turmas ainda podem mudar', offer: oferta20272 as SemesterOffer },
     ]
   : [];
 
