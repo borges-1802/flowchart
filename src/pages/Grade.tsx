@@ -76,43 +76,12 @@ export function Grade() {
     setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
   }
 
-  const activeClass = isDark ? 'bg-white text-neutral-900' : 'bg-neutral-900 text-white';
-  const inactiveClass = isDark
-    ? 'bg-neutral-800 text-neutral-400 hover:bg-neutral-700'
-    : 'bg-neutral-200 text-neutral-600 hover:bg-neutral-300';
-
   return (
     <>
       <Header theme={theme} onToggleTheme={handleToggleTheme} />
-      <div className={`min-h-screen p-4 ${isDark ? 'bg-neutral-950 text-white' : 'bg-neutral-50 text-neutral-900'}`}>
-        <h2 className="mb-1 text-xl font-bold">Montar Grade Horária</h2>
-        <p className="mb-4 text-sm text-neutral-500">
-          Monte sua grade horária selecionando as disciplinas que deseja cursar.
-        </p>
-
-        {SEMESTERS.length > 1 && (
-          <div className="mb-4">
-            <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Semestre">
-              <span className="text-sm font-medium text-neutral-500">Semestre</span>
-              {SEMESTERS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={item.id === semester.id}
-                  onClick={() => setSemesterId(item.id)}
-                  className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-                    item.id === semester.id ? activeClass : inactiveClass
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-            {semester.note && <p className="mt-2 text-xs text-amber-500">{semester.note}</p>}
-          </div>
-        )}
-
-        <GradePlanner key={semester.id} semester={semester} theme={theme} />
+      <div className={`min-h-screen px-6 py-5 ${isDark ? 'bg-neutral-950 text-white' : 'bg-neutral-50 text-neutral-900'}`}>
+        <h2 className="mb-4 text-xl font-bold">Montar Grade Horária</h2>
+        <GradePlanner key={semester.id} semester={semester} theme={theme} onSemesterChange={setSemesterId} />
       </div>
     </>
   );
@@ -121,10 +90,11 @@ export function Grade() {
 interface GradePlannerProps {
   semester: Semester;
   theme: 'dark' | 'light';
+  onSemesterChange: (semesterId: string) => void;
 }
 
 /** Grades A/B/C de um semestre. Remontado ao trocar de semestre, pra carregar o que está salvo nele. */
-function GradePlanner({ semester, theme }: GradePlannerProps) {
+function GradePlanner({ semester, theme, onSemesterChange }: GradePlannerProps) {
   const { catalogOptions, periods, hasElectives, hasPpgiMestrado, hasPpgiDoutorado } = useMemo(
     () => buildCatalog(semester),
     [semester],
@@ -342,6 +312,9 @@ function GradePlanner({ semester, theme }: GradePlannerProps) {
             onChange={handleTabChange}
             onRename={handleRenameTab}
             onClearTab={handleClearTab}
+            semesters={SEMESTERS}
+            semester={semester}
+            onSemesterChange={onSemesterChange}
           />
 
           <div className={`overflow-x-auto rounded-xl p-4 ${cardClass}`}>

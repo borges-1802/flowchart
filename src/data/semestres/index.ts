@@ -26,7 +26,7 @@ const DRAFT_SEMESTERS: Semester[] = import.meta.env.DEV
       {
         id: '2027-1',
         label: '2027.1',
-        note: 'Horários e turmas ainda podem mudar.',
+        note: 'Horários e turmas ainda podem mudar',
         offer: oferta20271 as SemesterOffer,
       },
     ]

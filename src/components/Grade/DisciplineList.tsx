@@ -94,18 +94,13 @@ export function DisciplineList({
 
   return (
     <div className="flex h-full flex-col">
-      <p className={`mb-2 text-xs font-semibold uppercase tracking-wide ${isDark ? 'text-neutral-500' : 'text-neutral-400'}`}>
-        Disciplinas
-      </p>
-
-      <CustomElectiveForm theme={theme} onCreate={onCreateCustom} />
-
       <input
         type="text"
         value={query}
         onChange={(event) => setQuery(event.target.value)}
-        placeholder="Buscar por nome ou código..."
-        className={`mb-2 rounded-lg border px-3 py-2 text-sm ${
+        placeholder="Buscar por nome ou código"
+        aria-label="Buscar disciplina"
+        className={`mb-2 rounded-lg border px-3 py-2.5 text-sm ${
           isDark
             ? 'border-neutral-700 bg-neutral-800 text-white placeholder:text-neutral-500'
             : 'border-neutral-300 bg-white text-neutral-900 placeholder:text-neutral-400'
@@ -157,6 +152,8 @@ export function DisciplineList({
           o que já cursou pra ver aqui o que está liberado.
         </p>
       )}
+
+      <CustomElectiveForm theme={theme} onCreate={onCreateCustom} />
 
       <div className="flex flex-1 flex-col gap-1 overflow-y-auto">
         {filteredOptions.map((option) => (
