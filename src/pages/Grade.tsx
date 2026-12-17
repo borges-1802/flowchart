@@ -22,6 +22,7 @@ import {
   type TabData,
   type TabsState,
 } from '../domain/gradeTabs';
+import { findUnlockedSubjects } from '../domain/unlockedSubjects';
 import { getPlanningInfo, hasAnyProgress, readFlowchartProgress, type PlanningInfo } from '../domain/planningStatus';
 
 import subjectsData from '../data/subjects.json';
@@ -42,6 +43,7 @@ const preRequisitesById = new Map<string, string[]>([
   ...electives.map((option): [string, string[]] => [option.id, option.preRequisites ?? []]),
   ...subjects.map((subject): [string, string[]] => [subject.id, subject.preRequisites]),
 ]);
+const mandatoryPeriodById = new Map<string, number>(subjects.map((subject) => [subject.id, subject.period]));
 const shortNameById = new Map<string, string>([
   ...electives.map((option): [string, string] => [option.id, option.shortName]),
   ...subjects.map((subject): [string, string] => [subject.id, subject.shortName]),
@@ -285,6 +287,15 @@ function GradePlanner({ semester, theme, onSemesterChange }: GradePlannerProps) 
   const credits = placedOptions.reduce((sum, option) => sum + option.credits, 0);
   const hoursPerWeek = placedOptions.reduce((sum, option) => sum + option.hours, 0);
 
+  // Obrigatórias primeiro (por período), depois as eletivas.
+  const unlockedNames = findUnlockedSubjects(
+    new Set(placedOptions.map((option) => option.subjectId)),
+    preRequisitesById,
+    progress,
+  )
+    .sort((a, b) => (mandatoryPeriodById.get(a) ?? 99) - (mandatoryPeriodById.get(b) ?? 99))
+    .map((subjectId) => shortNameById.get(subjectId) ?? subjectId);
+
   const cardClass = isDark ? 'bg-neutral-900' : 'bg-neutral-100';
 
   return (
@@ -343,7 +354,13 @@ function GradePlanner({ semester, theme, onSemesterChange }: GradePlannerProps) 
             />
           </div>
 
-          <GradeSummary theme={theme} credits={credits} hoursPerWeek={hoursPerWeek} placedCount={placedOptions.length} />
+          <GradeSummary
+            theme={theme}
+            credits={credits}
+            hoursPerWeek={hoursPerWeek}
+            placedOptions={placedOptions}
+            unlockedNames={unlockedNames}
+          />
         </div>
       </div>
 
