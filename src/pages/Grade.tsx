@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { Header } from '../components/Header';
 import { DisciplineList } from '../components/Grade/DisciplineList';
@@ -133,6 +133,17 @@ function GradePlanner({ semester, theme, onSemesterChange }: GradePlannerProps) 
   const options = useMemo(() => {
     return [...catalogOptions, ...buildCustomOptions(customElectives)];
   }, [catalogOptions, customElectives]);
+
+  const listCardRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!armedId) return;
+    function handlePointerDown(event: PointerEvent) {
+      if (listCardRef.current?.contains(event.target as Node)) return;
+      setArmedId(null);
+    }
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => document.removeEventListener('pointerdown', handlePointerDown);
+  }, [armedId]);
 
   useEffect(() => {
     if (!feedback) return;
@@ -279,7 +290,10 @@ function GradePlanner({ semester, theme, onSemesterChange }: GradePlannerProps) 
   return (
     <>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[280px_1fr]">
-        <div className={`order-3 max-h-140 overflow-hidden rounded-xl p-4 lg:order-1 lg:max-h-155 ${cardClass}`}>
+        <div
+          ref={listCardRef}
+          className={`order-3 max-h-140 overflow-hidden rounded-xl p-4 lg:order-1 lg:max-h-155 ${cardClass}`}
+        >
           <DisciplineList
             theme={theme}
             options={options}
