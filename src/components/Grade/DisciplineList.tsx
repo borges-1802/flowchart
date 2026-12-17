@@ -81,12 +81,14 @@ export function DisciplineList({
         )
       : periodFiltered;
 
-  // Disciplinas sem situação conhecida (PPGI, eletivas livres) e as já encaixadas continuam visíveis.
+  // Sem situação conhecida (eletivas livres) e as já encaixadas continuam visíveis; PPGI (pós) não entra.
   const filteredOptions =
     showPlanning && onlyCanTake
       ? queryFiltered.filter((option) => {
+          if (placedIds.has(option.id)) return true;
+          if (option.period === -1) return false;
           const planning = planningBySubject.get(option.subjectId);
-          return !planning || canTakeNext(planning.status) || placedIds.has(option.id);
+          return !planning || canTakeNext(planning.status);
         })
       : queryFiltered;
 
