@@ -318,7 +318,7 @@
       "shortName": "Comp Nuvem",
       "credits": 4,
       "teachers": "Marcos Leipnitz",
-      "schedule": "A definir"
+      "schedule": "Ter-Qui A definir"
     },
     {
       "id": "ICP038",
@@ -326,7 +326,7 @@
       "shortName": "Fund Processo Negócio",
       "credits": 4,
       "teachers": "Juliana França",
-      "schedule": "A definir"
+      "schedule": "Ter 8h-10h e 10h-12h"
     },
     {
       "id": "ICP102",
@@ -334,7 +334,7 @@
       "shortName": "Tec Grande Vol Dados",
       "credits": 4,
       "teachers": "Vivian Santos",
-      "schedule": "A definir"
+      "schedule": "Seg-Qua 10h-12h"
     },
     {
       "id": "ICP103",
@@ -345,19 +345,11 @@
       "schedule": "Ter-Qui 10h-12h"
     },
     {
-      "id": "ICP357",
-      "name": "Data Warehousing e Intel Negóc",
-      "shortName": "DW",
+      "id": "ICP359",
+      "name": "Introd ao Suporte à Decisão",
+      "shortName": "Intro Suporte Decisão",
       "credits": 4,
       "teachers": "Sem Docente",
-      "schedule": "A definir"
-    },
-    {
-      "id": "ICP101",
-      "name": "Introd Análise Suporte Decisão",
-      "shortName": "Intro Análise Sup Decisão",
-      "credits": 4,
-      "teachers": "Aloisio Pina",
       "schedule": "Qua-Sex 10h-12h"
     },
     {
@@ -374,7 +366,15 @@
       "shortName": "Tóp Esp Info Soc",
       "credits": 4,
       "teachers": "Jonice Oliveira",
-      "schedule": "Ter-Qui 15h-17h"
+      "schedule": "Sex 8h-10h e 10h-12h"
+    },
+    {
+      "id": "ICP478",
+      "name": "Métodos Numéricos I",
+      "shortName": "Métodos Numéricos I",
+      "credits": 4,
+      "teachers": "Mauro Rincon",
+      "schedule": "Ter-Qui 8h-10h"
     },
     {
       "id": "ICP491",
@@ -382,15 +382,7 @@
       "shortName": "BD II",
       "credits": 4,
       "teachers": "Sergio Serra, Maria Luiza Campos",
-      "schedule": "A definir"
-    },
-    {
-      "id": "ICP532",
-      "name": "Mineração de Dados",
-      "shortName": "Min Dados",
-      "credits": 4,
-      "teachers": "Sem Docente",
-      "schedule": "A definir"
+      "schedule": "Ter 13h-15h e 15h-17h"
     },
     {
       "id": "ICP605",
@@ -430,7 +422,7 @@
       "shortName": "Amb Prog Paralela",
       "credits": 4,
       "teachers": "Marcos Leipnitz",
-      "schedule": "A definir"
+      "schedule": "Ter-Qui A definir"
     },
     {
       "id": "ICP711",
@@ -446,7 +438,7 @@
       "shortName": "Tóp Esp Sist Comp II",
       "credits": 4,
       "teachers": "Marcos Leipnitz",
-      "schedule": "A definir"
+      "schedule": "Ter-Qui A definir"
     },
     {
       "id": "ICP731",
@@ -454,7 +446,7 @@
       "shortName": "Fund Ciência de Dados",
       "credits": 4,
       "teachers": "Sergio Serra",
-      "schedule": "A definir"
+      "schedule": "Qui 13h-15h e 15h-17h"
     },
     {
       "id": "ICP742",
@@ -1386,7 +1378,16 @@
         {
           "code": "T1",
           "teacher": "Juliana França",
-          "slots": []
+          "slots": [
+            {
+              "day": "TER",
+              "time": "08-10h"
+            },
+            {
+              "day": "TER",
+              "time": "10-12h"
+            }
+          ]
         }
       ]
     },
@@ -1398,7 +1399,16 @@
         {
           "code": "T1",
           "teacher": "Vivian Santos",
-          "slots": []
+          "slots": [
+            {
+              "day": "SEG",
+              "time": "10-12h"
+            },
+            {
+              "day": "QUA",
+              "time": "10-12h"
+            }
+          ]
         }
       ]
     },
@@ -1424,25 +1434,13 @@
       ]
     },
     {
-      "subjectId": "ICP357",
+      "subjectId": "ICP359",
       "period": 0,
       "hours": 4,
       "turmas": [
         {
           "code": "T1",
           "teacher": "Sem Docente",
-          "slots": []
-        }
-      ]
-    },
-    {
-      "subjectId": "ICP101",
-      "period": 0,
-      "hours": 4,
-      "turmas": [
-        {
-          "code": "T1",
-          "teacher": "Aloisio Pina",
           "slots": [
             {
               "day": "QUA",
@@ -1478,12 +1476,33 @@
           "teacher": "Jonice Oliveira",
           "slots": [
             {
+              "day": "SEX",
+              "time": "08-10h"
+            },
+            {
+              "day": "SEX",
+              "time": "10-12h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectId": "ICP478",
+      "period": 0,
+      "hours": 4,
+      "turmas": [
+        {
+          "code": "T1",
+          "teacher": "Mauro Rincon",
+          "slots": [
+            {
               "day": "TER",
-              "time": "15-17h"
+              "time": "08-10h"
             },
             {
               "day": "QUI",
-              "time": "15-17h"
+              "time": "08-10h"
             }
           ]
         }
@@ -1497,19 +1516,16 @@
         {
           "code": "T1",
           "teacher": "Sergio Serra, Maria Luiza Campos",
-          "slots": []
-        }
-      ]
-    },
-    {
-      "subjectId": "ICP532",
-      "period": 0,
-      "hours": 4,
-      "turmas": [
-        {
-          "code": "T1",
-          "teacher": "Sem Docente",
-          "slots": []
+          "slots": [
+            {
+              "day": "TER",
+              "time": "13-15h"
+            },
+            {
+              "day": "TER",
+              "time": "15-17h"
+            }
+          ]
         }
       ]
     },
@@ -1648,7 +1664,16 @@
         {
           "code": "T1",
           "teacher": "Sergio Serra",
-          "slots": []
+          "slots": [
+            {
+              "day": "QUI",
+              "time": "13-15h"
+            },
+            {
+              "day": "QUI",
+              "time": "15-17h"
+            }
+          ]
         }
       ]
     },
@@ -1674,7 +1699,16 @@
         {
           "code": "T1",
           "teacher": "Vivian Santos",
-          "slots": []
+          "slots": [
+            {
+              "day": "SEG",
+              "time": "10-12h"
+            },
+            {
+              "day": "QUA",
+              "time": "10-12h"
+            }
+          ]
         }
       ]
     },
