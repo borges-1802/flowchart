@@ -1,4 +1,5 @@
 import { fallbackEntry, type DisciplineOption } from './buildDisciplineOptions';
+import { normalizeSlots } from './scheduleGrid';
 import type { OfferSubject } from '../types/semester.types';
 
 export interface PpgiSubject {
@@ -46,7 +47,7 @@ export function buildPpgiOptions(
         credits: subject.credits,
         turmaCode: turma.code,
         teacher: turma.teacher,
-        slots: turma.slots,
+        slots: normalizeSlots(turma.slots),
         program: schedule.program,
         area: schedule.area,
       });

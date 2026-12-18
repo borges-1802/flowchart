@@ -28,3 +28,10 @@ export function isSameSubjectAlreadyPlaced(
 ): boolean {
   return options.some((item) => placedIds.has(item.id) && item.subjectId === option.subjectId && item.id !== option.id);
 }
+
+export function normalizeSlots(slots: { day: string; time: string }[]): { day: string; time: string }[] {
+  return slots.map((slot) => ({
+    day: slot.day.trim().toUpperCase(),
+    time: slot.time.trim().replace(/^(\d)-/, '0$1-'),
+  }));
+}

@@ -1,4 +1,5 @@
 import type { Subject } from '../types/subject.types';
+import { normalizeSlots } from './scheduleGrid';
 import type { SubjectSchedule } from '../types/turma.types';
 import type { ElectiveOption } from '../types/electiveOption.types';
 import type { OfferSubject } from '../types/semester.types';
@@ -62,7 +63,7 @@ export function buildDisciplineOptions(
         credits: source.credits,
         turmaCode: turma.code,
         teacher: turma.teacher,
-        slots: turma.slots,
+        slots: normalizeSlots(turma.slots),
       });
     });
   }
