@@ -5,8 +5,8 @@
       "name": "Programação de Computadores I",
       "shortName": "Prog I",
       "credits": 4,
-      "teachers": "Carla Delgado",
-      "schedule": "Seg-Qua 10h-12h"
+      "teachers": "Ronald Chiesse",
+      "schedule": "Seg-Qua 8h-10h"
     },
     {
       "id": "ICP132",
@@ -30,7 +30,7 @@
       "shortName": "Cripto",
       "credits": 4,
       "teachers": "Matheus Adauto",
-      "schedule": "Seg-Qua 8h-10h"
+      "schedule": "Seg-Qua 10h-12h"
     },
     {
       "id": "ICP135",
@@ -54,7 +54,7 @@
       "shortName": "Prog II",
       "credits": 4,
       "teachers": "T1: Hugo Musso | T2: Giseli Lopes",
-      "schedule": "T1: Qua-Sex 8h-10h | T2: A definir"
+      "schedule": "T1: Qua-Sex 8h-10h | T2: Qua-Sex 10h-12h"
     },
     {
       "id": "ICP142",
@@ -78,7 +78,7 @@
       "shortName": "Discreta",
       "credits": 4,
       "teachers": "T1: Claudson Bornstein | T2: Matheus Adauto",
-      "schedule": "T1: Ter-Qui 8h-10h | T2: Seg-Qua 10h-12h"
+      "schedule": "T1: Ter-Qui 8h-10h | T2: Seg-Qua 8h-10h"
     },
     {
       "id": "ICP145",
@@ -318,7 +318,7 @@
       "shortName": "Comp Nuvem",
       "credits": 4,
       "teachers": "Marcos Leipnitz",
-      "schedule": "Ter-Qui A definir"
+      "schedule": "Ter-Qui 10h-12h"
     },
     {
       "id": "ICP038",
@@ -349,7 +349,7 @@
       "name": "Introd ao Suporte à Decisão",
       "shortName": "Intro Suporte Decisão",
       "credits": 4,
-      "teachers": "Sem Docente",
+      "teachers": "Aloisio Pina",
       "schedule": "Qua-Sex 10h-12h"
     },
     {
@@ -422,7 +422,7 @@
       "shortName": "Amb Prog Paralela",
       "credits": 4,
       "teachers": "Marcos Leipnitz",
-      "schedule": "Ter-Qui A definir"
+      "schedule": "Ter-Qui 10h-12h"
     },
     {
       "id": "ICP711",
@@ -438,7 +438,7 @@
       "shortName": "Tóp Esp Sist Comp II",
       "credits": 4,
       "teachers": "Marcos Leipnitz",
-      "schedule": "Ter-Qui A definir"
+      "schedule": "Ter-Qui 10h-12h"
     },
     {
       "id": "ICP731",
@@ -497,15 +497,15 @@
       "turmas": [
         {
           "code": "T1",
-          "teacher": "Carla Delgado",
+          "teacher": "Ronald Chiesse",
           "slots": [
             {
               "day": "SEG",
-              "time": "10-12h"
+              "time": "8-10h"
             },
             {
               "day": "QUA",
-              "time": "10-12h"
+              "time": "8-10h"
             }
           ]
         }
@@ -578,11 +578,11 @@
           "slots": [
             {
               "day": "SEG",
-              "time": "08-10h"
+              "time": "10-12h"
             },
             {
               "day": "QUA",
-              "time": "08-10h"
+              "time": "10-12h"
             }
           ]
         }
@@ -666,7 +666,16 @@
         {
           "code": "T2",
           "teacher": "Giseli Lopes",
-          "slots": []
+          "slots": [
+            {
+              "day": "QUA",
+              "time": "10-12h"
+            },
+            {
+              "day": "SEX",
+              "time": "10-12h"
+            }
+          ]
         }
       ]
     },
@@ -733,11 +742,11 @@
           "slots": [
             {
               "day": "SEG",
-              "time": "10-12h"
+              "time": "08-10h"
             },
             {
               "day": "QUA",
-              "time": "10-12h"
+              "time": "08-10h"
             }
           ]
         }
@@ -1366,7 +1375,16 @@
         {
           "code": "T1",
           "teacher": "Marcos Leipnitz",
-          "slots": []
+          "slots": [
+            {
+              "day": "TER",
+              "time": "10-12h"
+            },
+            {
+              "day": "QUI",
+              "time": "10-12h"
+            }
+          ]
         }
       ]
     },
@@ -1440,7 +1458,7 @@
       "turmas": [
         {
           "code": "T1",
-          "teacher": "Sem Docente",
+          "teacher": "Aloisio Pina",
           "slots": [
             {
               "day": "QUA",
@@ -1616,7 +1634,16 @@
         {
           "code": "T1",
           "teacher": "Marcos Leipnitz",
-          "slots": []
+          "slots": [
+            {
+              "day": "TER",
+              "time": "10-12h"
+            },
+            {
+              "day": "QUI",
+              "time": "10-12h"
+            }
+          ]
         }
       ]
     },
@@ -1651,7 +1678,16 @@
         {
           "code": "T1",
           "teacher": "Marcos Leipnitz",
-          "slots": []
+          "slots": [
+            {
+              "day": "TER",
+              "time": "10-12h"
+            },
+            {
+              "day": "QUI",
+              "time": "10-12h"
+            }
+          ]
         }
       ]
     },
