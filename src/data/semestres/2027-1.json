@@ -353,14 +353,6 @@
       "schedule": "Qua-Sex 10h-12h"
     },
     {
-      "id": "ICP367",
-      "name": "Sistemas Distribuídos",
-      "shortName": "Sistemas Distribuídos",
-      "credits": 4,
-      "teachers": "Ronald Chiesse",
-      "schedule": "A definir"
-    },
-    {
       "id": "ICP465",
       "name": "Tóp Esp Informática Sociedade",
       "shortName": "Tóp Esp Info Soc",
@@ -1469,18 +1461,6 @@
               "time": "10-12h"
             }
           ]
-        }
-      ]
-    },
-    {
-      "subjectId": "ICP367",
-      "period": 0,
-      "hours": 4,
-      "turmas": [
-        {
-          "code": "T1",
-          "teacher": "Ronald Chiesse",
-          "slots": []
         }
       ]
     },
