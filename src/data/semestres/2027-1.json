@@ -69,8 +69,8 @@
       "name": "Projeto Prático",
       "shortName": "Projeto Prático",
       "credits": 2,
-      "teachers": "Marcos Leipnitz",
-      "schedule": "Ter-Qui 13h-15h"
+      "teachers": "T1: Marcos Leipnitz | T2: Marcos Leipnitz",
+      "schedule": "T1: Ter 13h-15h | T2: Qui 13h-15h"
     },
     {
       "id": "ICP144",
@@ -700,7 +700,13 @@
             {
               "day": "TER",
               "time": "13-15h"
-            },
+            }
+          ]
+        },
+        {
+          "code": "T2",
+          "teacher": "Marcos Leipnitz",
+          "slots": [
             {
               "day": "QUI",
               "time": "13-15h"
