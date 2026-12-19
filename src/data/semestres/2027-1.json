@@ -230,7 +230,7 @@
       "shortName": "Concorrente",
       "credits": 4,
       "teachers": "Gabriel Pereira",
-      "schedule": "Ter-Qui 8h-10h"
+      "schedule": "Qua-Sex 8h-10h"
     },
     {
       "id": "ICP362",
@@ -262,7 +262,7 @@
       "shortName": "Lógica",
       "credits": 4,
       "teachers": "Aloisio Pina",
-      "schedule": "Qua-Sex 8h-10h"
+      "schedule": "Ter-Qui 8h-10h"
     },
     {
       "id": "ICP472",
@@ -350,7 +350,7 @@
       "shortName": "Intro Suporte Decisão",
       "credits": 4,
       "teachers": "Aloisio Pina",
-      "schedule": "Qua-Sex 10h-12h"
+      "schedule": "Ter-Qui 10h-12h"
     },
     {
       "id": "ICP465",
@@ -1153,11 +1153,11 @@
           "teacher": "Gabriel Pereira",
           "slots": [
             {
-              "day": "TER",
+              "day": "QUA",
               "time": "08-10h"
             },
             {
-              "day": "QUI",
+              "day": "SEX",
               "time": "08-10h"
             }
           ]
@@ -1237,11 +1237,11 @@
           "teacher": "Aloisio Pina",
           "slots": [
             {
-              "day": "QUA",
+              "day": "TER",
               "time": "08-10h"
             },
             {
-              "day": "SEX",
+              "day": "QUI",
               "time": "08-10h"
             }
           ]
@@ -1459,11 +1459,11 @@
           "teacher": "Aloisio Pina",
           "slots": [
             {
-              "day": "QUA",
+              "day": "TER",
               "time": "10-12h"
             },
             {
-              "day": "SEX",
+              "day": "QUI",
               "time": "10-12h"
             }
           ]
