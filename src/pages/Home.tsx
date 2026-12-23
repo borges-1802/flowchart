@@ -267,13 +267,13 @@ export function Home() {
     >
       <Header theme={theme} onToggleTheme={handleToggleTheme} />
 
-      <div className="flex justify-end px-4 pt-3 sm:hidden" onClick={(event) => event.stopPropagation()}>
+      <div className="flex justify-end px-4 pt-2 sm:hidden" onClick={(event) => event.stopPropagation()}>
         <ViewToggle value={mobileView} onChange={setMobileView} theme={theme} />
       </div>
 
       <div ref={fluxogramaRef} className="flex flex-col items-center">
         <div
-          className={`flex w-full flex-col p-4 sm:flex-row sm:justify-center-safe sm:gap-2 sm:overflow-x-auto ${
+          className={`flex w-full flex-col px-4 pb-4 pt-2 sm:flex-row sm:p-4 sm:justify-center-safe sm:gap-2 sm:overflow-x-auto ${
             mobileView === 'classic' ? 'gap-2' : 'gap-5'
           }`}
         >
