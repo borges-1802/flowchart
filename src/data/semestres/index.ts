@@ -6,7 +6,6 @@ import oferta20271 from './2027-1.json';
 export interface Semester {
   id: string;
   label: string;
-  note?: string;
   offer: SemesterOffer;
 }
 
@@ -17,17 +16,12 @@ export interface Semester {
  */
 const PUBLISHED_SEMESTERS: Semester[] = [
   { id: '2026-2', label: '2026.2', offer: oferta20262 as SemesterOffer },
-  {
-    id: '2027-1',
-    label: '2027.1',
-    note: 'Horários e turmas ainda podem mudar',
-    offer: oferta20271 as SemesterOffer,
-  },
+  { id: '2027-1', label: '2027.1', offer: oferta20271 as SemesterOffer },
 ];
 
 const DRAFT_SEMESTERS: Semester[] = import.meta.env.DEV
   ? [
-      // { id: '2027-2', label: '2027.2', note: 'Horários e turmas ainda podem mudar', offer: oferta20272 as SemesterOffer },
+      // { id: '2027-2', label: '2027.2', offer: oferta20272 as SemesterOffer },
     ]
   : [];
 

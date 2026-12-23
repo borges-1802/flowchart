@@ -107,7 +107,7 @@ export function GradeTabs({
         })}
       </div>
 
-      <div className="flex shrink-0 items-center gap-3 pt-3 text-sm min-[560px]:py-2 xl:gap-4">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pt-3 text-sm min-[560px]:shrink-0 min-[560px]:py-2 xl:gap-x-4">
         {semesters.length > 1 && (
           <select
             value={semester.id}
@@ -125,17 +125,8 @@ export function GradeTabs({
           </select>
         )}
 
-        {semester.note && (
-          <span
-            title={semester.note}
-            className="shrink-0 rounded-full bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-500 min-[560px]:order-first"
-          >
-            Prévia de turmas
-          </span>
-        )}
-
         {confirmingClear ? (
-          <span className="ml-auto flex shrink-0 items-center gap-2 min-[560px]:ml-0">
+          <span className="flex items-center gap-2">
             <span className={isDark ? 'text-neutral-300' : 'text-neutral-700'}>Limpar "{tabNames[activeTab]}"?</span>
             <button
               type="button"
@@ -154,7 +145,7 @@ export function GradeTabs({
             onClick={handleClearClick}
             title={`Limpar todas as disciplinas de "${tabNames[activeTab]}"`}
             aria-label="Limpar grade ativa"
-            className={`ml-auto shrink-0 transition-colors min-[560px]:ml-0 ${mutedText}`}
+            className={`shrink-0 transition-colors ${mutedText}`}
           >
             Limpar
           </button>
