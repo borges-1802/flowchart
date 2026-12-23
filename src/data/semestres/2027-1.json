@@ -54,7 +54,7 @@
       "shortName": "Prog II",
       "credits": 4,
       "teachers": "T1: Hugo Musso | T2: Giseli Lopes",
-      "schedule": "T1: Qua-Sex 8h-10h | T2: Qua-Sex 10h-12h"
+      "schedule": "T1: Qua-Sex 8h-10h | T2: Qua-Sex 8h-10h"
     },
     {
       "id": "ICP142",
@@ -174,7 +174,7 @@
       "shortName": "BD",
       "credits": 4,
       "teachers": "T1: Vivian Santos | T2: Giseli Lopes",
-      "schedule": "T1: Qua-Sex 8h-10h | T2: A definir"
+      "schedule": "T1: Qua-Sex 8h-10h | T2: Ter-Qui 8h-10h"
     },
     {
       "id": "MAD243",
@@ -377,14 +377,6 @@
       "schedule": "Ter 13h-15h e 15h-17h"
     },
     {
-      "id": "ICP605",
-      "name": "Recuperação de Informação",
-      "shortName": "Rec Info",
-      "credits": 4,
-      "teachers": "Sem Docente",
-      "schedule": "A definir"
-    },
-    {
       "id": "ICP616",
       "name": "Interação Humano-computador",
       "shortName": "IHC",
@@ -439,14 +431,6 @@
       "credits": 4,
       "teachers": "Sergio Serra",
       "schedule": "Qui 13h-15h e 15h-17h"
-    },
-    {
-      "id": "ICP742",
-      "name": "Recuperação da Informação",
-      "shortName": "Rec Info (PPGI)",
-      "credits": 4,
-      "teachers": "Sem Docente",
-      "schedule": "A definir"
     },
     {
       "id": "ICP746",
@@ -661,11 +645,11 @@
           "slots": [
             {
               "day": "QUA",
-              "time": "10-12h"
+              "time": "08-10h"
             },
             {
               "day": "SEX",
-              "time": "10-12h"
+              "time": "08-10h"
             }
           ]
         }
@@ -1013,7 +997,16 @@
         {
           "code": "T2",
           "teacher": "Giseli Lopes",
-          "slots": []
+          "slots": [
+            {
+              "day": "TER",
+              "time": "08-10h"
+            },
+            {
+              "day": "QUI",
+              "time": "08-10h"
+            }
+          ]
         }
       ]
     },
@@ -1534,18 +1527,6 @@
       ]
     },
     {
-      "subjectId": "ICP605",
-      "period": 0,
-      "hours": 4,
-      "turmas": [
-        {
-          "code": "T1",
-          "teacher": "Sem Docente",
-          "slots": []
-        }
-      ]
-    },
-    {
       "subjectId": "ICP616",
       "period": 0,
       "hours": 4,
@@ -1696,19 +1677,6 @@
               "time": "15-17h"
             }
           ]
-        }
-      ]
-    },
-    {
-      "subjectId": "ICP742",
-      "program": "mestrado",
-      "area": "MT",
-      "hours": 4,
-      "turmas": [
-        {
-          "code": "T1",
-          "teacher": "Sem Docente",
-          "slots": []
         }
       ]
     },
