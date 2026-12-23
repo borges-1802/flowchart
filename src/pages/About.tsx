@@ -33,6 +33,10 @@ const sections: Section[] = [
         text: 'Vaga vazia abre um modal de busca. Preenchida, clique curto funciona como disciplina normal; segure 1 segundo pra trocar.',
       },
       {
+        lead: 'Visualização no celular:',
+        text: 'Os dois ícones no topo do fluxograma (apenas mobile) trocam o jeito de ver a grade. O primeiro, de quadrados maiores, é o padrão novo e o segundo é o classico, do formato do flowchart antigo, com uma linha por período.',
+      },
+      {
         lead: 'Período e créditos:',
         text: '"Marcar período todo" conclui o que está disponível e vira "Desmarcar período todo" quando 100% completo. O painel embaixo mostra créditos totais e por categoria: obrigatórias, eletivas, humanidades, livre escolha.',
       },

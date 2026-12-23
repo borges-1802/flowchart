@@ -7,6 +7,7 @@ import { SemesterColumn } from '../components/SemesterColumn';
 import { SelectElectiveModal } from '../components/SelectElectiveModal';
 import { SubjectDetailPanel } from '../components/SubjectDetailPanel';
 import { Legend } from '../components/Legend';
+import { ViewToggle, type MobileView } from '../components/ViewToggle';
 import { CreditsCounter } from '../components/CreditsCounter';
 import { ExportButton } from '../components/ExportButton';
 import { ExportPortraitGrid } from '../components/ExportPortraitGrid';
@@ -62,6 +63,7 @@ interface SelectedElective {
 
 export function Home() {
   const [theme, setTheme] = usePersistedState<'dark' | 'light'>('flowchart:theme', 'dark');
+  const [mobileView, setMobileView] = usePersistedState<MobileView>('flowchart:mobileView', 'padrao');
   const [completedIds, setCompletedIds] = usePersistedState<string[]>('flowchart:completedIds', []);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [inProgressIds, setInProgressIds] = usePersistedState<string[]>('flowchart:inProgressIds', []);
@@ -265,8 +267,16 @@ export function Home() {
     >
       <Header theme={theme} onToggleTheme={handleToggleTheme} />
 
+      <div className="flex justify-end px-4 pt-3 sm:hidden" onClick={(event) => event.stopPropagation()}>
+        <ViewToggle value={mobileView} onChange={setMobileView} theme={theme} />
+      </div>
+
       <div ref={fluxogramaRef} className="flex flex-col items-center">
-        <div className="flex w-full flex-col gap-5 p-4 sm:flex-row sm:justify-center-safe sm:gap-2 sm:overflow-x-auto">
+        <div
+          className={`flex w-full flex-col p-4 sm:flex-row sm:justify-center-safe sm:gap-2 sm:overflow-x-auto ${
+            mobileView === 'classic' ? 'gap-2' : 'gap-5'
+          }`}
+        >
           {periods.map((period) => (
             <SemesterColumn
               key={period}
@@ -290,6 +300,7 @@ export function Home() {
               onDismissOverride={() => setSelectedId(null)}
               getElectivePreRequisites={getElectivePreRequisites}
               onSlotRemove={handleRemoveElective}
+              compact={mobileView === 'classic'}
             />
           ))}
         </div>

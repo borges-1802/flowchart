@@ -20,7 +20,14 @@ interface SlotBoxProps {
   showRequirementOverride: boolean;
   onConfirmOverride: () => void;
   onDismissOverride: () => void;
+  compact?: boolean;
 }
+
+const kindShortLabels: Record<ElectiveKind, string> = {
+  livre: 'Livre',
+  humanidades: 'Human.',
+  condicionada: 'Eletiva',
+};
 
 const kindColorClasses: Record<ElectiveKind, string> = {
   livre: 'bg-zinc-600',
@@ -78,6 +85,7 @@ export function SlotBox({
   showRequirementOverride,
   onConfirmOverride,
   onDismissOverride,
+  compact = false,
 }: SlotBoxProps) {
   const holdTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const didHoldRef = useRef(false);
@@ -170,7 +178,11 @@ export function SlotBox({
         onTouchStart={startHold}
         onTouchEnd={cancelHold}
         onClick={handleClick}
-        className={`relative flex h-13.5 w-full items-center justify-center overflow-hidden rounded-[10px] px-2 text-center text-xs font-semibold leading-tight text-white transition-transform duration-200 active:scale-95 ${baseColorClass} ${isSelected ? 'ring-2 ring-blue-400' : ''}`}
+        className={`relative flex w-full items-center justify-center overflow-hidden text-center font-semibold leading-tight text-white transition-transform duration-200 active:scale-95 ${
+          compact
+            ? 'h-14 rounded-lg px-0.5 text-[9px] wrap-anywhere sm:h-13.5 sm:rounded-[10px] sm:px-2 sm:text-xs'
+            : 'h-13.5 rounded-[10px] px-2 text-xs'
+        } ${baseColorClass} ${isSelected ? 'ring-2 ring-blue-400' : ''}`}
       >
         <span
           aria-hidden="true"
@@ -183,6 +195,11 @@ export function SlotBox({
             <>
               <span className="hidden sm:inline">{selected.name}</span>
               <span className="inline sm:hidden">{selected.shortName}</span>
+            </>
+          ) : compact ? (
+            <>
+              <span className="sm:hidden">{kindShortLabels[slot.kind]}</span>
+              <span className="hidden sm:inline">{kindLabels[slot.kind]}</span>
             </>
           ) : (
             kindLabels[slot.kind]
