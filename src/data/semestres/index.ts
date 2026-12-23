@@ -13,6 +13,9 @@ export interface Semester {
  * Semestres disponíveis no Montar Grade, do mais antigo pro mais novo.
  * Para atualizar a oferta, substitua o JSON do semestre. Para um semestre novo,
  * crie o JSON (mesmo formato) e acrescente uma entrada aqui.
+ *
+ * A grade salva identifica a turma por disciplina + código: turma nova leva código
+ * novo, e o código de uma turma publicada não muda nem é reaproveitado.
  */
 const PUBLISHED_SEMESTERS: Semester[] = [
   { id: '2026-2', label: '2026.2', offer: oferta20262 as SemesterOffer },

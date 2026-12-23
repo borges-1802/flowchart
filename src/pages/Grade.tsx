@@ -22,6 +22,7 @@ import {
   type TabData,
   type TabsState,
 } from '../domain/gradeTabs';
+import { migratePositionalTurmaIds } from '../domain/turmaIds';
 import { findUnlockedSubjects } from '../domain/unlockedSubjects';
 import { getPlanningInfo, hasAnyProgress, readFlowchartProgress, type PlanningInfo } from '../domain/planningStatus';
 
@@ -50,6 +51,7 @@ const shortNameById = new Map<string, string>([
 ]);
 
 migrateLegacyGradeStorage(LEGACY_SEMESTER_ID);
+SEMESTERS.forEach((semester) => migratePositionalTurmaIds(semester.id, semester.offer));
 
 function buildCatalog(semester: Semester) {
   const { materias, turmas, ppgiTurmas } = semester.offer;

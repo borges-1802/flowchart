@@ -39,6 +39,11 @@ export function migrateLegacyGradeStorage(legacySemesterId: string): void {
       }
       localStorage.removeItem(legacyKey);
     }
+
+    const tabsKey = gradeStorageKey(legacySemesterId, 'tabs');
+    if (localStorage.getItem('grade:placedIds') !== null && localStorage.getItem(tabsKey) === null) {
+      localStorage.setItem(tabsKey, JSON.stringify(getMigratedTabsState()));
+    }
   } catch {
     // localStorage indisponível: segue sem migrar
   }

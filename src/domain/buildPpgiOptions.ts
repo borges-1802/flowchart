@@ -1,5 +1,6 @@
 import { fallbackEntry, type DisciplineOption } from './buildDisciplineOptions';
 import { normalizeSlots } from './scheduleGrid';
+import { turmaOptionIds } from './turmaIds';
 import type { OfferSubject } from '../types/semester.types';
 
 export interface PpgiSubject {
@@ -36,9 +37,10 @@ export function buildPpgiOptions(
       subjectById.get(schedule.subjectId) ?? fallbackEntry(materias, schedule.subjectId, schedule.hours);
     if (!subject) continue;
 
+    const ids = turmaOptionIds(schedule.subjectId, schedule.turmas);
     schedule.turmas.forEach((turma, index) => {
       options.push({
-        id: `${schedule.subjectId}-${turma.code}-${index}`,
+        id: ids[index],
         subjectId: schedule.subjectId,
         name: subject.name,
         shortName: subject.shortName,

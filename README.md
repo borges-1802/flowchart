@@ -6,6 +6,15 @@ Fluxograma interativo para estudantes de Ciência da Computação da UFRJ visual
 - **Autor:** João Victor Borges
 - **Projeto original:** Henrique Chrispim
 
+## Atualizando a oferta de turmas
+
+Os horários ficam em `src/data/semestres/<semestre>.json`. A grade salva de cada aluno identifica a turma por **disciplina + código** (ex.: `ICP131-T1`), então:
+
+- Turma nova recebe um **código novo**, que ainda não exista na disciplina.
+- **Não renomeie nem reaproveite** o código de uma turma já publicada: quem a salvou perde a matéria ou passa a ver outra.
+- Mudar horário ou professor de uma turma é seguro. Incluir, remover ou reordenar turmas também.
+- Para um semestre novo, crie o JSON e acrescente a entrada em `src/data/semestres/index.ts`.
+
 ## Funcionalidades
 
 ### Fluxograma (`/`)

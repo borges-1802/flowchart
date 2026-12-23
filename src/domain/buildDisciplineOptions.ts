@@ -1,5 +1,6 @@
 import type { Subject } from '../types/subject.types';
 import { normalizeSlots } from './scheduleGrid';
+import { turmaOptionIds } from './turmaIds';
 import type { SubjectSchedule } from '../types/turma.types';
 import type { ElectiveOption } from '../types/electiveOption.types';
 import type { OfferSubject } from '../types/semester.types';
@@ -52,9 +53,10 @@ export function buildDisciplineOptions(
       fallbackEntry(materias, schedule.subjectId, schedule.hours);
     if (!source) continue;
 
+    const ids = turmaOptionIds(schedule.subjectId, schedule.turmas);
     schedule.turmas.forEach((turma, index) => {
       options.push({
-        id: `${schedule.subjectId}-${turma.code}-${index}`,
+        id: ids[index],
         subjectId: schedule.subjectId,
         name: source.name,
         shortName: source.shortName,
